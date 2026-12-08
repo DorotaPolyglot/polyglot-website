@@ -38,7 +38,7 @@ const originalOpenCard = openCard;
 openCard = function(){
  originalOpenCard();
  const letter=document.getElementById('letter');
- const key=preview?'cjo.e8advent.2026.preview.v2':'cjo.e8advent.2026.live.v1';
+ const key=(location.protocol==='file:' && new URLSearchParams(location.search).get('preview')==='1')?'cjo.e8advent.2026.preview.v2':'cjo.e8advent.2026.live.v1';
  let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};saved[24]={...saved[24],done:true};localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
  const reward=document.createElement('section');reward.className='panel advent-reward';
  if(Array.from({length:23},(_,i)=>saved[i+1]?.done).every(Boolean)){
