@@ -501,7 +501,7 @@ const intro=[
 "You've sorted out the presents, rescued the biscuits, cleared up a misunderstanding and made room for an unexpected guest. There's just one thing left to do. Time to crack the code.|Prezenty uporządkowane, ciastka uratowane, nieporozumienie wyjaśnione, a miejsce dla dodatkowego gościa gotowe. Zostało tylko jedno. Czas złamać kod."]];
 const recipe=[
 ["Put the ingredients in a bowl.|Włóż składniki do miski.","Mix them to make a dough.|Wymieszaj je, żeby powstało ciasto.","Roll out the dough.|Rozwałkuj ciasto.","Cut out the biscuits.|Wytnij ciastka.","Bake the biscuits.|Upiecz ciastka.","Let them cool before you decorate them.|Zanim je udekorujesz, poczekaj, aż ostygną."],
-["Put the ingredients into a large mixing bowl.|Włóż składniki do dużej miski.","Combine the ingredients until they form a smooth dough.|Połącz składniki, aż powstanie gładkie ciasto.","Roll out the dough on a lightly floured surface.|Rozwałkuj ciasto na blacie lekko oprószonym mąką.","Use Christmas-shaped cutters to cut out the biscuits.|Wytnij ciastka świątecznymi foremkami.","Bake the biscuits until they are golden.|Piecz ciastka, aż się zarumienią.","Leave them to cool completely before decorating them.|Przed dekorowaniem zostaw je do całkowitego ostygnięcia."]];
+["Put the ingredients into a large mixing bowl.|Włóż składniki do dużej miski.","Combine the ingredients until they form a smooth dough.|Połącz składniki, aż powstanie gładkie ciasto.","Roll out the dough on a lightly floured surface.|Rozwałkuj ciasto na blacie lekko oprószonym mąką.","Use Christmas-shaped cookie cutters to cut out the biscuits.|Wytnij ciastka świątecznymi foremkami.","Bake the biscuits until they are golden.|Piecz ciastka, aż się zarumienią.","Leave them to cool completely before decorating them.|Przed dekorowaniem zostaw je do całkowitego ostygnięcia."]];
 const people=['Emma','Ben','Grandma','Oliver'], gifts=['book','headphones','scarf','mug'], giftKey=[2,1,0,3];
 const giftClues=[
 ["Emma's present is something warm to wear.|Prezent Emmy to coś ciepłego do noszenia.","Ben's present is not a book or a mug.|Prezent Bena to ani książka, ani kubek.","Grandma loves reading.|Babcia uwielbia czytać.","Oliver's present is something he can drink from.|Oliver dostanie coś, z czego może pić."],
@@ -754,7 +754,7 @@ const endings=[
 // Natural English. Keys remain identical across versions.
 intro[1][1]="Alex took all the name tags off to rewrite them more neatly and promptly forgot which was which. All you've got to go on is what he remembers about wrapping the presents.|Alex zdjął wszystkie zawieszki, żeby ładniej wypisać imiona, i od razu zapomniał, co jest dla kogo. Musi Ci wystarczyć to, co pamięta z pakowania.";
 recipe[1]=[
-"Tip the flour, butter and sugar into a large bowl and crack in an egg.|Do dużej miski wsyp mąkę i cukier, dodaj masło i wbij jajko.",
+"Put the flour, butter and sugar into a large bowl, then crack in an egg.|Do dużej miski wsyp mąkę i cukier, dodaj masło i wbij jajko.",
 "Mix the ingredients, then bring the dough together into a smooth ball.|Wymieszaj składniki i uformuj z ciasta gładką kulę.",
 "Dust the worktop with flour and roll the dough out until it’s about as thick as a pound coin.|Oprósz blat mąką i rozwałkuj ciasto na grubość monety jednofuntowej.",
 "Cut stars out of the thin sheet of dough and transfer them to a baking tray.|Z cienkiego płata ciasta wytnij gwiazdki i przełóż je na blachę.",
@@ -971,7 +971,7 @@ function popup(type){
  if(type==='hint'){title=(pl?'Podpowiedzi':'Hints')+' · '+(i===3?tableSteps[s.guest]:names[i]);let h=s.l?(i===3?mealHints[s.guest]:(extraHints[i]||hints[i])):[...hints[i]];
  if(i===3&&!s.l)h=simpleTableHints[s.guest];
  if(i===4&&!s.shelf){
- if(studyReady())h=["You’ve matched everything. Select View books.|Wszystkie pary są gotowe. Wybierz „View books”.","Look at the order form in your notebook.|Zajrzyj do zamówienia w notatniku.","Compare the clues with the books.|Porównaj wskazówki z książkami."];
+ if(studyReady())h=["You’ve matched everything. Select View books.|Wszystkie pary są gotowe. Wybierz „View books”.",(s.l?"Look at the order form in your notebook.|Zajrzyj do zamówienia w notatniku.":"Read the note about Grandma’s book in your notebook.|Przeczytaj w notatniku opis książki babci."),(s.l?"Compare the clues with the books.|Porównaj wskazówki z książkami.":"Which title matches the description of Grandma’s book?|Który tytuł pasuje do opisu książki babci?")];
  else{
  const k=s.studyChoice?.k??s.studyWords.find(v=>!s.seen.includes(v));
  h=["Look at the objects you haven’t matched. What is each one used for?|Spójrz na pozostałe przedmioty. Do czego służy każdy z nich?",studyDescriptions[k],(k+1)+' · '+spots[1][k][0].replace('|',' = ')]
@@ -1011,7 +1011,7 @@ const descriptions=[
  'The wire grid on the right|Metalowa kratka po prawej'
 ];
 const spots=[
-[['Worktop|Blat',32,68],['Bowl|Miska',14,52],['Rolling pin|Wałek',50,85],['Cutters|Foremki',65,68],['Baking tray|Blacha',55,47],['Cooling rack|Kratka do studzenia',89,68]],
+[['Worktop|Blat',32,68],['Bowl|Miska',14,52],['Rolling pin|Wałek',50,85],['Cookie cutters|Foremki do wykrawania ciastek',65,68],['Baking tray|Blacha',55,47],['Cooling rack|Kratka do studzenia',89,68]],
 [['Clock|Zegar',18,16],['Desk|Biurko',14,72],['Armchair|Fotel',76,66],['Bookshelf|Regał',53,36],['Cupboard|Szafka',94,35]]];
 function hunt(){
  const selected=(type,k)=>s.choice?.type===type&&s.choice.k===k;
@@ -1244,7 +1244,9 @@ function handle(raw){
  case 'mend':
  if(i!==2||!L||!s.fix)return;
  if(k===0)return answer(-1);
- return message(repairFeedback[s.turn])
+ return message(k===2?(s.turn
+  ?"That brushes off Jamie’s concern. Acknowledge how your wording sounded before moving on.|Ta odpowiedź zbywa obawę Jamiego. Zanim zmienisz temat, przyznaj, że twoja wiadomość mogła zabrzmieć niejasno."
+  :"Keeping a seat free is kind, but Jamie still doesn’t know if you want him there. Tell him you’d like to see him.|To miłe, że trzymasz dla Jamiego miejsce, ale on nadal nie wie, czy chcesz, żeby przyszedł. Powiedz wprost, że będzie ci miło go zobaczyć."):repairFeedback[s.turn])
  case 'repair':if(!L)return answer(-1);return
  case 'evidence':return k===2?advance():message(L?dilemma[0].why[k]:k===0?'Who wants to sit in the middle?|Kto chce siedzieć w środku?':'Check who wants to sit by the window.|Sprawdź, kto chce siedzieć przy oknie.')
  case 'dish':s.dishes=s.dishes.includes(k)?s.dishes.filter(v=>v!==k):[...s.dishes,k];break
@@ -1253,7 +1255,7 @@ function handle(raw){
  if(has(3))return message(L?"Just one placemat is stained. How many of the seven are still clean?|Tylko jedna podkładka jest poplamiona. Ile z siedmiu jest nadal czystych?":"Count the clean placemats again.|Policz jeszcze raz czyste podkładki.")
  if(has(0))return message(L?"Remember to count the spare knife on the tray.|Pamiętaj o zapasowym nożu na tacy.":"There’s already a knife for everyone.|Noży wystarczy dla wszystkich.")
  if(has(2))return message(L?"A pair means two. Add those to the four on the tray.|Para to dwie sztuki. Dodaj je do czterech szklanek na tacy.":"Count the glasses in both places.|Policz szklanki w obu miejscach.")
- return s.dishes.length===3?advance():message("Choose three things that are missing from the last place setting.|Wybierz trzy rzeczy, których brakuje przy ostatnim nakryciu.")}
+ return s.dishes.length===3?advance():message("Which three items do you still need to set six places? Count the items that are ready to use.|Których trzech rzeczy brakuje, żeby przygotować sześć pełnych nakryć? Policz rzeczy gotowe do użycia.")}
  case 'chair':if(L)return k===1?advance():message(dilemma[2].why[k]);return k===1?advance():message(k===2?'Plenty of biscuits. No spare chair.|Mnóstwo ciastek. Ani jednego wolnego krzesła.':L?"That chair has seen better days. Unless you want Sam to spend Christmas on the floor, try another one.|To krzesło ma najlepsze lata za sobą. Jeśli Sam nie ma spędzić świąt na podłodze, poszukaj innego.":"This chair is broken. Try another one.|To krzesło jest zepsute. Poszukaj innego.")
  case 'plate':return k===2?advance():message(L?dilemma[3].why[k]:'Look next to the fridge.|Poszukaj obok lodówki.')
  case 'reply':s.reply=s.options[2][k];return s.reply===2?message(L?"Emma · Are you sure? We really don't want to be a nuisance.|Emma · Na pewno? Nie chcemy sprawiać kłopotu.":"Emma · Oh. Can Sam come?|Emma · Och. Czy Sam może przyjść?"):win(3)
