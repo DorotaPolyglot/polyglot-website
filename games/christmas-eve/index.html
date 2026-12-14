@@ -961,6 +961,53 @@ function notebook(){
  return focus+(s.page===5?collected():'')+rest+(!focus&&!rest?p('Your clues will appear here.|Tu pojawią się Twoje wskazówki.'):'')+(s.page!==5?collected():'')+'<p class="progressNote">'+count()+' / 6 completed</p>'
 }
 function roomHelp(){return '<div class="roomHelp">'+b('note',noteText())+b('hint',icon('hint')+(pl?'Podpowiedź':'Hint'))+'</div>'}
+const b1b2StuckHints={
+  "recipe": [
+    "Separate making the dough from shaping and baking it. Which cards describe making it?|Oddziel przygotowanie ciasta od wykrawania ciastek i pieczenia. Które karty opisują przygotowanie ciasta?",
+    "First get everything into the bowl. You can only roll the dough out once it holds together.|Najpierw włóż składniki do miski. Ciasto można rozwałkować dopiero wtedy, gdy jest już zwarte.",
+    "Look at the last two cards. The biscuits need to be baked, then cool down before you add the icing.|Spójrz na dwa ostatnie kroki. Ciastka trzeba upiec, a przed polukrowaniem ostudzić."
+  ],
+  "gifts": [
+    "First, work out which two gifts had stickers. Don’t match them to people yet.|Najpierw ustal, które dwa prezenty miały naklejki. Na razie nie przypisuj ich osobom.",
+    "Think of two things you can wear. In English, you can wear something on your head as well as on your body.|Pomyśl o dwóch rzeczach, które można nosić. Po angielsku wear dotyczy także tego, co ma się na głowie lub na uszach.",
+    "Compare Emma and Ben. Both can wear their gifts, but only one of them has a sticker on the parcel.|Porównaj Emmę i Bena. Oboje mogą założyć swój prezent, ale tylko jedno z nich ma naklejkę na paczce."
+  ],
+  "ask": [
+    "Jamie isn’t asking for permission. He wants to know whether you’d be glad to see him.|Jamie nie pyta o pozwolenie. Chce wiedzieć, czy ucieszysz się, gdy przyjdzie.",
+    "Look for a reply that makes your invitation sound sincere.|Poszukaj odpowiedzi, która pokaże, że zaproszenie jest szczere.",
+    "A warm reply says clearly that you want him there. It can also explain why the first message sounded so casual.|Serdeczna odpowiedź mówi wprost, że chcesz, żeby przyszedł. Możesz też wyjaśnić, czemu pierwsza wiadomość brzmiała tak swobodnie."
+  ],
+  "follow": [
+    "Jamie has just apologised. Think about how to put him at ease.|Jamie właśnie przeprosił. Pomyśl, jak go uspokoić.",
+    "Read too much into it means to see a meaning that may not be there.|Read too much into it oznacza doszukiwać się znaczenia, którego może nie być.",
+    "Look for a reply that accepts the apology or explains the misunderstanding without blaming Jamie.|Poszukaj odpowiedzi, która przyjmuje przeprosiny lub wyjaśnia nieporozumienie bez obwiniania Jamiego."
+  ],
+  "count": [
+    "Make six tally marks for one kind of item at a time. Include spares if they’re ready to use.|Licz każdy rodzaj osobno, do sześciu. Uwzględnij zapasowe sztuki, jeśli można ich od razu użyć.",
+    "A pair is two and half a dozen is six. All but one means all except one.|A pair to dwie sztuki, half a dozen to sześć. All but one znaczy wszystkie oprócz jednej.",
+    "Try the glasses first as a warm-up: four plus a pair is enough. Now look for three groups with only five usable items.|Zacznij od szklanek: cztery i para dają wystarczającą liczbę. Poszukaj teraz trzech grup, w których można użyć tylko pięciu sztuk."
+  ],
+  "chair": [
+    "Draw two columns: before the swap and after the swap. Track each chair, not just each room.|Zrób dwie kolumny: przed zamianą i po zamianie. Śledź los każdego krzesła, nie tylko pomieszczenia.",
+    "Used to be tells you where the chair was before the swap, not where it is now.|Used to be mówi, gdzie krzesło stało przed zamianą, a nie gdzie stoi teraz.",
+    "Find where the damaged chair ended up. The chairs in the kitchen are already in use.|Ustal, dokąd trafiło uszkodzone krzesło. Krzesła w kuchni są już zajęte."
+  ],
+  "plate": [
+    "Imagine standing in front of the fridge. Work out the side before you look for the shelf.|Wyobraź sobie, że stoisz przodem do lodówki. Najpierw ustal stronę, potem półkę.",
+    "The other cupboard is the one without the glasses. Beneath means below.|The other cupboard to druga szafka, ta bez szklanek. Beneath znaczy pod.",
+    "There are only two shelves. If something is below the bowls, which of the two shelves can it be on?|Są tylko dwie półki. Jeśli coś jest pod miskami, na której z nich może leżeć?"
+  ],
+  "edition": [
+    "Make a three-part checklist: print size, binding and whether the text is complete.|Zrób listę trzech cech: wielkość druku, oprawa i to, czy tekst jest pełny.",
+    "Think about why Grandma mentions a magnifying glass and why she wants every word of the original. Unabridged means nothing has been cut.|Pomyśl, dlaczego babcia wspomina o lupie i chce przeczytać każde słowo oryginału. Unabridged oznacza bez skrótów.",
+    "The order form tells you why Alex didn’t choose the hardback. Cross out any edition that fails even one of the three checks.|Z zamówienia dowiesz się, dlaczego Alex nie wybrał twardej oprawy. Skreśl wydania, które nie spełniają choćby jednego z trzech warunków."
+  ],
+  "lock": [
+    "Start with the bell and the Christmas tree. Which one goes first? Keep them together.|Zacznij od dzwonka i choinki. Który symbol jest pierwszy? Nie rozdzielaj tej pary.",
+    "Draw four boxes. Leave exactly one box between the bell and the snowflake. Try the snowflake on either side of the bell.|Narysuj cztery pola. Zostaw dokładnie jedno pole między dzwonkiem a płatkiem. Sprawdź płatek po obu stronach dzwonka.",
+    "What happens if the snowflake goes after the bell? Check whether it ends up next to the tree. Place the star once you’ve found a space for the other three.|Co się stanie, jeśli płatek będzie po dzwonku? Sprawdź, czy nie wypadnie obok choinki. Gwiazdę wstaw, gdy pozostałe trzy symbole będą już na swoich miejscach."
+  ]
+};
 function popup(type){
  overlay=type;let title,body,i=s.page;
  if(type==='note'){title=pl?'Notatnik':'Evidence notebook';body=notebook()}
@@ -984,6 +1031,10 @@ function popup(type){
 if(!s.l){if(i===1)h[1]='To wear = nosić na sobie · Drink from = pić z czegoś';if(i===2)h[1]="I'd love you to come = Bardzo chcę, żebyś przyszedł";if(i===5)h[1]='Directly after = bezpośrednio po'}
  if(i===3&&s.guest===0)h=[s.l?"Jamie wrote the note. Which seat has he got his eye on?|Wiadomość napisał Jamie. Które miejsce sobie upatrzył?":"“I” means Jamie. Which seat is by the window?|„I” to Jamie. Które miejsce jest przy oknie?",h[1],s.l?"Sam has to be beside Emma but can’t sit in the middle. Which end is still free?|Sam chce siedzieć obok Emmy, ale nie w środku. Który koniec jest jeszcze wolny?":"Put Jamie first. Who wants to sit between the other two?|Zacznij od Jamiego. Kto chce siedzieć między pozostałymi osobami?"];
  if(i===3&&s.guest===1)h=[h[0],h[1],s.l?"A bent handle, a wet cloth and a trip to the floor each take one item out of use. Check those three groups.|Wygięty trzonek, mokry materiał i upadek na podłogę wykluczają po jednej sztuce. Sprawdź te trzy grupy.":"Four plus two is enough. Three plus two leaves one missing. Which other groups have only five?|Cztery i dwie sztuki wystarczą. Przy trzech i dwóch brakuje jednej. W których innych grupach jest tylko pięć sztuk?"];
+ if(s.l){
+  const nextHint=(i===0&&s.cards.length===6)?'recipe':i===1?'gifts':i===2?(s.turn?'follow':'ask'):i===3?({1:'count',2:'chair',3:'plate'})[s.guest]:(i===4&&s.shelf)?'edition':i===5?'lock':null;
+  if(nextHint)h=b1b2StuckHints[nextHint];
+ }
  body=h.slice(0,s.h[i]).map((v,k)=>tag('Hint '+(k+1)+' / 3')+p(v)).join('')+(s.h[i]<3?primary('more',pl?(s.h[i]===2?'Ostatnia podpowiedź':'Kolejna podpowiedź'):(s.h[i]===2?'Show final hint':'Next hint')):'')+b('note',noteText(),'link')}
  modal.innerHTML=`<div class="row">${b('pl','PL','pl','aria-pressed="'+pl+'"')}${b('close',icon('close'),'close','aria-label="Close"')}</div><h2 id="modalHeading">${title}</h2>${body}`;if(!modal.open)modal.showModal();modal.scrollTop=0;modal.querySelector('.close')?.focus({preventScroll:true})
 }
@@ -1289,7 +1340,7 @@ function handle(raw){
  if(!available(5)||i!==5)return;
  if(s.code.length<4)return message('Enter all four digits.|Wpisz cztery cyfry.')
  if(s.code===[2,0,1,3].map(n=>digits[n]).join(''))return win(5);
- s.code='';return message(["Not quite. Check the order of the symbols.|Sprawdź kolejność symboli.","The chest is proving almost as stubborn as Alex.|Skrzynia jest prawie tak uparta jak Alex.","Try placing the first and last symbols before working out the middle two.|Zacznij od pierwszego i ostatniego symbolu, potem ustal dwa środkowe."][Math.min(s.tries++,2)])
+ s.code='';return message(["Not quite. Check the order of the symbols.|Sprawdź kolejność symboli.","The chest is proving almost as stubborn as Alex.|Skrzynia jest prawie tak uparta jak Alex.",(L?b1b2StuckHints.lock[0]:"Try placing the first and last symbols before working out the middle two.|Zacznij od pierwszego i ostatniego symbolu, potem ustal dwa środkowe.")][Math.min(s.tries++,2)])
  }
  render()
 }
