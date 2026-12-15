@@ -277,6 +277,41 @@ dialog>.row:first-child{position:sticky;top:-2px;background:var(--bg);z-index:1}
 .r3 article .bubble{max-width:100%}.r3 article .liveNote{margin:12px 0}.r3 article .liveNote p{margin:6px 0 0}
 @media(max-width:500px){.seatPlan{gap:6px;grid-template-columns:58px minmax(0,1fr)}.seatRow{font-size:13px}.seatLabels{font-size:12px}.windowSide{font-size:11px}}
 
+
+.goBack{background:var(--paper);border-color:var(--hair);gap:5px;color:var(--ink);font-weight:700}
+.goBack span{font-size:18px;line-height:1}.again{display:block;width:100%;margin-top:12px}
+header:has(.practiceBar){height:calc(var(--bar) + 46px)}
+header:has(.practiceBar)>div:first-child{height:var(--bar)}
+header .practiceBar{height:46px;max-width:none;justify-content:center;gap:20px;background:#edf2ed;color:var(--green);font-size:13px;font-weight:600;border-bottom:1px solid #d5e0d6}
+.practiceBar .returnGame{border:0;background:transparent;color:var(--green);text-decoration:underline;text-underline-offset:4px;padding:6px}
+.messages{scroll-margin-top:calc(var(--bar) + 58px);overscroll-behavior:contain}
+.messages .bubble{max-width:96%;line-height:1.5}
+.chatGoal{border-left:3px solid var(--gold);padding-left:12px;margin:10px 0 16px}
+.chatGoal p{line-height:1.48;font-weight:600}
+.retryChoice{border-color:var(--red);background:var(--pink)}
+.r2 article .response{margin-top:14px}
+@media(max-width:1020px){header .meta{display:none}}
+@media(max-width:675px){nav:has(.goBack) svg{display:none}nav:has(.goBack){gap:2px}nav:has(.goBack) button{padding-inline:6px}}
+@media(max-width:480px){header:has(nav button:nth-child(5)) .logo{display:none}header:has(nav button:nth-child(5)) nav{width:100%;justify-content:space-between}nav:has(.goBack) button{font-size:12px}nav .goBack span{font-size:15px}}
+@media(max-width:412px){header:has(nav button:nth-child(4)) .logo{display:none}header:has(nav button:nth-child(4)) nav{width:100%;justify-content:space-between}}
+@media(max-width:359px){nav:has(.goBack) button{padding-inline:3px;font-size:11px}}
+
+
+.miniWords{margin:12px 0 16px;border:1px solid var(--hair);border-radius:9px;background:var(--paper);font-size:14px}
+.miniWords>summary{padding:10px 14px;min-height:44px;color:var(--ink);font-weight:650}
+.miniWords>summary small{float:right;letter-spacing:.05em;color:var(--green);font-size:11px;font-weight:650;line-height:2}
+.miniWords summary:focus-visible{outline-offset:1px;border-radius:6px}
+.glossBody{background:var(--bg);padding:0 14px;border-radius:0 0 9px 9px}
+.glossHelp{padding:10px 0 6px;font-size:13px;color:var(--green)}
+.glossEntry{border:0;border-top:1px solid var(--hair)}
+.glossEntry summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;min-height:44px;font-weight:600;line-height:1.45;list-style:none}
+.glossEntry summary::-webkit-details-marker{display:none}
+.glossEntry summary:after{content:'+';font-size:19px;color:var(--red);font-weight:500;line-height:1}
+.glossEntry[open] summary:after{content:'−'}
+.glossEntry div{padding:0 0 11px;color:var(--green);line-height:1.5}
+.talk .pol{margin-top:7px}
+@media(max-width:820px){.r4:has(.studyhunt) .miniWords{order:-1;margin:0}}
+
 </style>
 <!--
 Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)
@@ -500,8 +535,23 @@ const intro=[
 "The house is finally beginning to look presentable. Then another message arrives from Alex.|Dom wreszcie zaczyna jakoś wyglądać. Wtedy przychodzi kolejna wiadomość od Alexa.",
 "You've sorted out the presents, rescued the biscuits, cleared up a misunderstanding and made room for an unexpected guest. There's just one thing left to do. Time to crack the code.|Prezenty uporządkowane, ciastka uratowane, nieporozumienie wyjaśnione, a miejsce dla dodatkowego gościa gotowe. Zostało tylko jedno. Czas złamać kod."]];
 const recipe=[
-["Put the ingredients in a bowl.|Włóż składniki do miski.","Mix them to make a dough.|Wymieszaj je, żeby powstało ciasto.","Roll out the dough.|Rozwałkuj ciasto.","Cut out the biscuits.|Wytnij ciastka.","Bake the biscuits.|Upiecz ciastka.","Let them cool before you decorate them.|Zanim je udekorujesz, poczekaj, aż ostygną."],
-["Put the ingredients into a large mixing bowl.|Włóż składniki do dużej miski.","Combine the ingredients until they form a smooth dough.|Połącz składniki, aż powstanie gładkie ciasto.","Roll out the dough on a lightly floured surface.|Rozwałkuj ciasto na blacie lekko oprószonym mąką.","Use Christmas-shaped cookie cutters to cut out the biscuits.|Wytnij ciastka świątecznymi foremkami.","Bake the biscuits until they are golden.|Piecz ciastka, aż się zarumienią.","Leave them to cool completely before decorating them.|Przed dekorowaniem zostaw je do całkowitego ostygnięcia."]];
+ [
+  "Put the ingredients in a bowl.|Włóż składniki do miski.",
+  "Mix them to make a dough.|Wymieszaj je, żeby powstało ciasto.",
+  "Use a rolling pin to roll out the dough on the worktop.|Rozwałkuj ciasto wałkiem na blacie.",
+  "Use the cookie cutters to cut out stars.|Wytnij gwiazdki foremkami do ciastek.",
+  "Put the stars on a baking tray and bake them.|Ułóż gwiazdki na blasze i upiecz je.",
+  "Leave the biscuits on a cooling rack. Decorate them when they’re cool.|Przełóż ciastka na kratkę do studzenia. Udekoruj je, gdy ostygną."
+ ],
+ [
+  "Put the flour, butter and sugar in a large bowl. Crack an egg into the bowl.|Do dużej miski wsyp mąkę i cukier, dodaj masło i wbij jajko.",
+  "Mix the ingredients, then bring the dough together into a smooth ball.|Wymieszaj składniki i uformuj z ciasta gładką kulę.",
+  "Dust the worktop with flour. Use a rolling pin to roll out the dough until it’s about as thick as a pound coin.|Oprósz blat mąką. Rozwałkuj ciasto wałkiem na grubość monety jednofuntowej.",
+  "Use the cookie cutters to cut out stars, then transfer them to a baking tray.|Wytnij gwiazdki foremkami do ciastek, a następnie przełóż je na blachę.",
+  "Slide the tray into a preheated oven and bake until the edges start to turn golden.|Wsuń blachę do nagrzanego piekarnika i piecz, aż brzegi zaczną się rumienić.",
+  "Transfer the baked stars to a cooling rack and let them cool completely before icing them.|Przełóż upieczone gwiazdki na kratkę do studzenia. Poczekaj, aż całkowicie ostygną, zanim pokryjesz je lukrem."
+ ]
+];
 const people=['Emma','Ben','Grandma','Oliver'], gifts=['book','headphones','scarf','mug'], giftKey=[2,1,0,3];
 const giftClues=[
 ["Emma's present is something warm to wear.|Prezent Emmy to coś ciepłego do noszenia.","Ben's present is not a book or a mug.|Prezent Bena to ani książka, ani kubek.","Grandma loves reading.|Babcia uwielbia czytać.","Oliver's present is something he can drink from.|Oliver dostanie coś, z czego może pić."],
@@ -516,8 +566,175 @@ const evidence=[
 "I’ve got my eye on the window seat. Sam only knows Emma, so he’d like to sit next to her. I promised him he wouldn’t be stuck between two people.|Mam upatrzone miejsce przy oknie. Sam zna tylko Emmę, więc chciałby siedzieć obok niej. Obiecałem mu, że nie będzie musiał siedzieć w środku.","You found the Christmas tree card under the spare plate.|Pod dodatkowym talerzem była karta z choinką.",
 "Neither the star nor the bell comes first.\nThe bell comes immediately after the star.\nThe Christmas tree comes last.|Ani gwiazda, ani dzwonek nie są na pierwszym miejscu.\nDzwonek jest bezpośrednio po gwieździe.\nChoinka jest ostatnia."]];
 const speech=[
-["Do you ever bake Christmas biscuits? What do you need to make them?","Which of these presents would you like to get? Why?","How would you invite a friend to a Christmas party?","An English friend sees an extra place at your Christmas Eve table in Poland. How would you explain who it’s for?","Where do you usually look for things you lose?","Which clue helped you most?"],
-["Have you ever had a cooking disaster? What went wrong, and how did you deal with it?","Have you ever received a present you didn't particularly like? How did you react?","Why is it so easy to misinterpret the tone of a text message? Have you ever experienced something similar?","How would you react if someone brought an unexpected guest to your Christmas dinner? Is it reasonable to expect the host to accommodate everyone?","Are you good at solving mysteries? Do you usually notice small details that other people miss?","How would you explain the solution to someone who was stuck?"]];
+ [
+  "Which Christmas food do you look forward to most? Who usually makes it in your family?|Na jaką świąteczną potrawę najbardziej czekasz? Kto zwykle przygotowuje ją w Twojej rodzinie?",
+  "Do you like surprises or do you prefer to choose your own presents? Tell me about a present you still remember.|Lubisz niespodzianki czy wolisz samodzielnie wybierać prezenty? Opowiedz o prezencie, który wciąż pamiętasz.",
+  "Do you prefer text messages or voice messages? When would you rather call someone?|Wolisz wiadomości tekstowe czy głosowe? Kiedy wolisz do kogoś zadzwonić?",
+  "Which Christmas tradition would you like to show a friend from another country? What would you do together?|Którą tradycję świąteczną chcesz pokazać komuś z innego kraju? Co możecie zrobić razem?",
+  "You have a free afternoon in December. Would you rather stay in or go out? How would you spend the time?|Masz wolne grudniowe popołudnie. Wolisz zostać w domu czy wyjść? Jak spędzisz ten czas?",
+  "What makes a day feel special to you? Think of a day you’d love to have again.|Co sprawia, że dany dzień jest dla Ciebie wyjątkowy? Pomyśl o dniu, który chcesz przeżyć jeszcze raz."
+ ],
+ [
+  "Imagine you’re hosting Christmas dinner. What would you happily buy ready-made, and what would you insist on making yourself? Why?|Wyobraź sobie, że organizujesz świąteczną kolację. Co chętnie kupisz gotowe, a co koniecznie przygotujesz samodzielnie? Dlaczego?",
+  "Someone gives you an expensive present you’ll never use. Is it OK to exchange it or give it to someone else? Would you tell the person who gave it to you?|Dostajesz drogi prezent, którego nigdy nie użyjesz. Czy wypada go wymienić albo dać komuś innemu? Czy powiesz o tym osobie, od której go masz?",
+  "Imagine you send a long message and get just “OK” back. How do you read that reply? Would it matter who sent it?|Wyobraź sobie, że piszesz długą wiadomość, a w odpowiedzi dostajesz tylko „OK”. Jak to odbierasz? Czy ma znaczenie, kto tak odpisał?",
+  "Some families set an extra place at the table on Christmas Eve. What does that tradition mean to you? What would you do if someone really did knock on the door?|W niektórych domach w Wigilię zostawia się przy stole dodatkowe nakrycie. Co ta tradycja znaczy dla Ciebie? Co zrobisz, jeśli ktoś naprawdę zapuka do drzwi?",
+  "Have you ever enjoyed a film more than the book it was based on? What can a film do better than a book, and what can get lost along the way?|Czy zdarzyło Ci się, że film spodobał Ci się bardziej niż książka, na podstawie której powstał? Co film może pokazać lepiej, a co może umknąć w ekranizacji?",
+  "What puts the most pressure on people at Christmas? If you could change one unwritten rule about the holidays, what would it be?|Co wywiera na ludzi największą presję w święta? Jaką jedną niepisaną zasadę dotyczącą świąt warto byłoby zmienić?"
+ ]
+];
+const glossary=[
+ {
+  "recipe": [
+   "ingredients|składniki",
+   "dough|ciasto przed upieczeniem",
+   "roll out|rozwałkować",
+   "cut out|wyciąć",
+   "leave something to cool|zostawić coś do ostygnięcia"
+  ],
+  "gifts": [
+   "name tag|zawieszka z imieniem",
+   "wear|nosić na sobie",
+   "drink from|pić z czegoś"
+  ],
+  "chat0": [
+   "I’d love you to come.|Bardzo chcę, żebyś przyszedł.",
+   "It’s up to you.|Decyzja należy do Ciebie.",
+   "text someone|napisać do kogoś SMS-a"
+  ],
+  "chat1": [
+   "quarter to|za kwadrans",
+   "come straight in|wejść od razu",
+   "half an hour|pół godziny"
+  ],
+  "chat2": [
+   "Shall I bring…?|Czy mam przynieść…?",
+   "We’re fine for…|Mamy wystarczająco dużo…",
+   "both|jedno i drugie"
+  ],
+  "meal0": [
+   "by the window|przy oknie",
+   "between|między",
+   "a row|rząd"
+  ],
+  "meal1": [
+   "set the table|nakryć do stołu",
+   "tray|taca",
+   "napkin|serwetka",
+   "teaspoon|łyżeczka"
+  ],
+  "meal2": [
+   "spare|zapasowy, dodatkowy",
+   "front door|drzwi wejściowe",
+   "in use|w użyciu"
+  ],
+  "meal3": [
+   "next to|obok",
+   "under|pod",
+   "above|nad"
+  ],
+  "meal4": [
+   "Not at all!|Ależ skąd! (w odpowiedzi na pytanie o kłopot)",
+   "enough food|wystarczająco dużo jedzenia",
+   "bring your own…|przynieść własne…"
+  ],
+  "books": [
+   "tale|opowieść",
+   "season|pora roku",
+   "another copy|drugi egzemplarz",
+   "look behind|zajrzeć za coś"
+  ],
+  "lock": [
+   "comes first|jest na początku",
+   "directly after|bezpośrednio po",
+   "comes last|jest na końcu"
+  ]
+ },
+ {
+  "recipe": [
+   "crack an egg into a bowl|wbić jajko do miski",
+   "bring the dough together|połączyć składniki w jednolite ciasto",
+   "dust with flour|oprószyć mąką",
+   "preheated oven|nagrzany piekarnik",
+   "ice the biscuits|polukrować ciastka"
+  ],
+  "gifts": [
+   "all you’ve got to go on|wszystko, na czym możesz się oprzeć",
+   "fragile|delikatne, łatwo się tłucze",
+   "need charging|wymagać naładowania",
+   "handle|uchwyt, rączka lub ucho",
+   "neither … nor …|ani … ani …"
+  ],
+  "chat0": [
+   "just being polite|tylko z grzeczności",
+   "can’t make it|nie da rady przyjść",
+   "count on someone|liczyć na kogoś",
+   "either way is fine by me|obie możliwości mi odpowiadają"
+  ],
+  "chat1": [
+   "That’s a relief.|Co za ulga.",
+   "read too much into something|za dużo sobie dopowiadać",
+   "I could’ve put it better.|Mogłem to lepiej ująć.",
+   "get that impression|odnieść takie wrażenie"
+  ],
+  "chat2": [
+   "run late|mieć opóźnienie",
+   "go ahead without me|zacznijcie beze mnie",
+   "put a plate aside|odłożyć porcję jedzenia",
+   "hold off|wstrzymać się, zaczekać"
+  ],
+  "meal0": [
+   "have your eye on something|upatrzyć sobie coś",
+   "be stuck between two people|utknąć między dwiema osobami",
+   "side by side|obok siebie"
+  ],
+  "meal1": [
+   "be one short|mieć o jedną sztukę za mało",
+   "all but one|wszystkie oprócz jednej sztuki",
+   "half a dozen|pół tuzina, czyli sześć sztuk",
+   "bent handle|wygięty trzonek"
+  ],
+  "meal2": [
+   "swap|zamienić miejscami",
+   "the one that used to be…|to, które wcześniej stało…",
+   "have seen better days|mieć już najlepsze lata za sobą",
+   "in use|w użyciu"
+  ],
+  "meal3": [
+   "on either side|po obu stronach",
+   "as you face the fridge|gdy stoisz przodem do lodówki",
+   "directly beneath|bezpośrednio pod",
+   "serving bowl|miska do serwowania potraw"
+  ],
+  "meal4": [
+   "plenty of food to go round|tyle jedzenia, że wystarczy dla wszystkich",
+   "Would you mind bringing…?|Czy możesz przynieść…? (uprzejma prośba)",
+   "folding chair|składane krzesło",
+   "just in case|na wszelki wypadek",
+   "set a place for someone|przygotować dla kogoś nakrycie",
+   "pick something up on the way|kupić coś po drodze"
+  ],
+  "study": [
+   "edition|wydanie",
+   "scribble a reminder|zanotować coś na szybko dla przypomnienia",
+   "order form|formularz zamówienia",
+   "do your accounts|zajmować się swoimi rachunkami"
+  ],
+  "books": [
+   "abridged|skrócony (z pominięciem części tekstu)",
+   "unabridged|pełny, bez skrótów",
+   "paperback|książka w miękkiej oprawie",
+   "hardback|książka w twardej oprawie",
+   "large print|duży druk",
+   "tick both boxes|spełniać oba warunki"
+  ],
+  "lock": [
+   "exactly one|dokładnie jeden",
+   "follow immediately|następować bezpośrednio po czymś",
+   "next to each other|obok siebie"
+  ]
+ }
+];
 const hints=[
 ["What do you need to do before baking?|Co trzeba zrobić przed pieczeniem?","Roll out = rozwałkować · Cut out = wyciąć","First mix the ingredients in a bowl. Then roll out the dough, cut out the biscuits, bake them and let them cool.|Najpierw wymieszaj składniki w misce. Rozwałkuj ciasto, wytnij ciastka, upiecz je i zostaw do ostygnięcia."],
 ["Start with Oliver and Grandma.|Zacznij od Olivera i babci.","Fed up with = mieć czegoś dość · Neither … nor … = ani … ani …","Oliver gets the mug, Grandma gets the book, Emma gets the scarf and Ben gets the headphones.|Kubek dla Olivera, książka dla babci, szalik dla Emmy i słuchawki dla Bena."],
@@ -569,7 +786,6 @@ const finalQs=[[
 ["The family group chat","You meant to text a friend, “Next year I’m booking a flight.” You sent it to the family group instead. What do you write next?|Wiadomość do znajomego „Za rok rezerwuję lot i wyjeżdżam” przez pomyłkę trafia na rodzinny czat. Co napiszesz teraz?","Grandma replies, “Count me in.” Plan your escape together. Who else gets an invitation?|Babcia odpisuje „Wchodzę w to”. Zaplanujcie wspólną ucieczkę. Kogo jeszcze zaprosicie?"],
 ["The year we said no","Your family agrees to drop one Christmas tradition next year. Which one would you give up? Make a case for it in thirty seconds.|Rodzina zgadza się zrezygnować za rok z jednej świątecznej tradycji. Którą wybierzesz? Masz trzydzieści sekund, żeby przekonać pozostałych.","Now defend that very tradition from the point of view of someone who loves it.|Teraz obroń tę samą tradycję z perspektywy kogoś, kto ją uwielbia."]]];
 const jokes=[
-["What do snowmen eat for breakfast?","Frosties!","Frosties to płatki śniadaniowe. Frost oznacza szron lub mróz."],
 ["What do you call a snowman in summer?","A puddle!","Puddle to kałuża, czyli to, co latem zostaje z bałwana."],
 ["What do elves learn at school?","The elf-abet!","Połączenie słów elf i alphabet (alfabet)."]];
 
@@ -705,31 +921,134 @@ const speakingHelp=[
 
 
 
+
 'use strict';
 const chats=[
-[
-["Your message said, \"Come if you want.\" Do you really want me to come?|W wiadomości było „Przyjdź, jeśli chcesz”. Naprawdę chcesz, żebym przyszedł?",
-["Of course! I'd love you to come.|Oczywiście! Bardzo chcę, żebyś przyszedł.","I don't really mind.|Właściwie jest mi wszystko jedno.","It's your decision.|Decyzja należy do Ciebie."],
-["Oh, good! Sorry, I didn't understand your message.|To dobrze! Przepraszam, źle zrozumiałem wiadomość.","I'm still not sure. Do you want me to come?|Nadal nie jestem pewien. Chcesz, żebym przyszedł?","I'm still not sure. Do you want me to come?|Nadal nie jestem pewien. Chcesz, żebym przyszedł?"]],
-["Sorry about that!|Przepraszam za to!",
-["That's OK. See you at six!|Nic się nie stało. Do zobaczenia o szóstej!","No worries. I'm happy you're coming!|Nie ma sprawy. Cieszę się, że przyjdziesz!","You never understand me.|Nigdy mnie nie rozumiesz."],
-["See you then!|Do zobaczenia!","Thanks! See you at six!|Dzięki! Do zobaczenia o szóstej!","Oh. Sorry. I didn't want to upset you.|Och, przepraszam. Nie chciałem Cię zdenerwować."]]
-],
-[
-["Hey. Alex said I could come over, but your message said, \"Come if you want.\" I'm getting the feeling you'd rather I didn't come.|Hej. Alex mówił, że mogę wpaść, ale w Twojej wiadomości było „Przyjdź, jeśli chcesz”. Mam wrażenie, że wolisz, żebym nie przychodził.",
-["Of course I want you to come! I just meant there was no pressure.|Oczywiście, że chcę, żebyś przyszedł! Chodziło mi tylko o to, że nie ma presji.","I wouldn't have invited you if I didn't want you there.|Gdyby mi nie zależało na Twojej obecności, nie byłoby zaproszenia.","Well, I thought I'd made it pretty clear.|Cóż, wydawało mi się, że wyrażam się dość jasno."],
-["Oh, right! I thought you were just being polite.|A, rozumiem! Myślałem, że to tylko z grzeczności.","I suppose that makes sense. I just wasn't sure how you meant it.|To chyba ma sens. Po prostu nie byłem pewien, co masz na myśli.","That's the thing. It didn't feel particularly clear to me.|Właśnie w tym rzecz. Dla mnie to wcale nie było takie jasne."]],
-["Sorry. I probably read too much into it.|Przepraszam. Chyba za dużo sobie dopowiedziałem.",
-["No worries. I should have made myself clearer.|Nie ma sprawy. To ja mogłem wyrazić się jaśniej.","Don't worry about it. Text messages can be tricky.|Nie przejmuj się. Wiadomości tekstowe bywają mylące.","Yes, you definitely did.|Tak, zdecydowanie."],
-["Thanks! I'm really looking forward to it.|Dzięki! Już nie mogę się doczekać.","Thanks! I'm really looking forward to it.|Dzięki! Już nie mogę się doczekać.","Right... I don't think that makes me feel any better.|No tak… Wcale mi od tego nie lepiej."]]
-]];
-const fixes=["Sorry, that came out wrong. I'd really love you to come.|Przepraszam, to źle zabrzmiało. Naprawdę bardzo chcę, żebyś przyszedł.","Sorry! I didn't mean it like that. See you at six?|Przepraszam! Nie o to mi chodziło. Widzimy się o szóstej?"];
+ [
+  [
+   "You wrote, “Come if you want.” Do you really want me there? And what time is dinner?|W wiadomości było „Przyjdź, jeśli chcesz”. Naprawdę chcesz, żebym przyszedł? I o której jest kolacja?",
+   "Tell Jamie you want him to come and give him the dinner time. You’re eating at six.|Powiedz Jamiemu, że chcesz, żeby przyszedł, i podaj godzinę kolacji. Jecie o szóstej.",
+   [
+    "I’d love you to come! We’re eating at six.|Bardzo chcę, żebyś przyszedł! Jemy o szóstej.",
+    "I’d love you to come! I’ll text you the time later.|Bardzo chcę, żebyś przyszedł! Godzinę podam Ci później SMS-em.",
+    "It’s up to you. We’re eating at six.|Decyzja należy do Ciebie. Jemy o szóstej."
+   ],
+   [
+    "",
+    "Jamie still doesn’t know when dinner starts.|Jamie wciąż nie wie, o której zaczyna się kolacja.",
+    "He knows the time, but he’s still not sure you want him there.|Zna godzinę, ale nadal nie wie, czy zależy Ci na jego obecności."
+   ],
+   [
+    "Jamie has two questions.|Jamie zadaje dwa pytania.",
+    "It’s up to you = Decyzja należy do Ciebie.",
+    "Look for both a warm invitation and a time.|Poszukaj serdecznego zaproszenia i konkretnej godziny."
+   ]
+  ],
+  [
+   "Great! My bus gets in at quarter to six. Is that too early?|Świetnie! Autobus będzie na miejscu o 17.45. Czy to za wcześnie?",
+   "Jamie can come straight in. Tell him how many minutes he’ll have before dinner.|Jamie może od razu wejść do środka. Powiedz mu, ile minut zostanie do kolacji.",
+   [
+    "Come straight in. You’ll have fifteen minutes before we eat.|Wejdź od razu. Do kolacji zostanie Ci piętnaście minut.",
+    "Come straight in. Dinner starts in half an hour.|Wejdź od razu. Kolacja zaczyna się za pół godziny.",
+    "You’ll be fifteen minutes early. Wait outside until six.|Będziesz piętnaście minut za wcześnie. Zaczekaj na zewnątrz do szóstej."
+   ],
+   [
+    "",
+    "Half an hour is thirty minutes. How long is it from 5.45 to 6.00?|Pół godziny to trzydzieści minut. Ile czasu mija od 17.45 do 18.00?",
+    "The time is right, but you’ve asked him to wait outside.|Czas się zgadza, ale prosisz go, żeby czekał na zewnątrz."
+   ],
+   [
+    "Dinner starts at six.|Kolacja zaczyna się o szóstej.",
+    "A quarter of an hour is fifteen minutes.|Kwadrans to piętnaście minut.",
+    "At 5.45 he can come in. How long is it until 6.00?|Może wejść o 17.45. Ile czasu zostało do 18.00?"
+   ]
+  ],
+  [
+   "One last thing. Shall I bring some juice or a cake?|Jeszcze jedno. Przynieść sok czy ciasto?",
+   "You have enough drinks. Ask for one more dessert to go with the biscuits.|Masz już dość napojów. Poproś o jeszcze jeden deser oprócz ciastek.",
+   [
+    "Could you bring the cake? We’re fine for juice.|Możesz przynieść ciasto? Mamy już wystarczająco dużo soku.",
+    "Could you bring the juice? We’re fine for cake.|Możesz przynieść sok? Mamy już wystarczająco dużo ciasta.",
+    "Could you bring both? That would be lovely.|Możesz przynieść jedno i drugie? Byłoby świetnie."
+   ],
+   [
+    "",
+    "You already have enough to drink. What can you serve for dessert?|Masz już dość napojów. Co możesz podać na deser?",
+    "That asks for two things. You only need one.|Prosisz o dwie rzeczy. Potrzebujesz tylko jednej."
+   ],
+   [
+    "Which item is a drink?|Co jest napojem?",
+    "We’re fine for something = Mamy czegoś wystarczająco dużo.",
+    "Ask for something sweet to eat. Leave out the drink.|Poproś o coś słodkiego do jedzenia. Pomiń napój."
+   ]
+  ]
+ ],
+ [
+  [
+   "You said, “Come if you want.” I can’t tell if you’d actually like me there or if you’re just being polite.|W wiadomości było „Przyjdź, jeśli chcesz”. Nie wiem, czy naprawdę chcesz, żebym przyszedł, czy to tylko z grzeczności.",
+   "Make it clear you’d like to see Jamie and that it’s fine if he can’t make it.|Daj Jamiemu jasno do zrozumienia, że chcesz go zobaczyć i że zrozumiesz, jeśli nie da rady przyjść.",
+   [
+    "I’d love to see you. I just didn’t want you to feel you had to come.|Bardzo chcę Cię zobaczyć. Po prostu nie chcę, żebyś czuł się zobowiązany.",
+    "I’d love to see you. Everyone’s counting on you being there, actually.|Bardzo chcę Cię zobaczyć. Właściwie wszyscy liczą na to, że będziesz.",
+    "Honestly, either way is fine by me. Do whatever suits you best.|Naprawdę jest mi wszystko jedno. Zrób tak, jak Ci wygodnie."
+   ],
+   [
+    "",
+    "That sounds enthusiastic, but saying everyone is counting on him makes it harder to say no.|Brzmi serdecznie, ale skoro wszyscy na niego liczą, trudniej mu odmówić.",
+    "That gives him a choice. It still leaves him wondering whether you want to see him.|Zostawiasz mu wybór. Wciąż jednak nie wie, czy chcesz się z nim zobaczyć."
+   ],
+   [
+    "Would Jamie feel free to say no to each of these replies?|Czy po każdej z tych odpowiedzi Jamie mógłby swobodnie odmówić?",
+    "To count on someone means to rely on them.|„To count on someone” oznacza „liczyć na kogoś”.",
+    "One half of the reply should show enthusiasm. The other should take the pressure off.|Jedna część odpowiedzi ma wyrażać entuzjazm, a druga zdejmować presję."
+   ]
+  ],
+  [
+   "That’s a relief. Sorry, I probably read too much into it. It sounded a bit like you wanted me to stay at home.|Co za ulga. Przepraszam, chyba za dużo sobie dopowiedziałem. To zabrzmiało trochę tak, jakby lepiej było, żebym został w domu.",
+   "Show that you understand his reaction and take responsibility for the way you worded the invitation.|Pokaż, że rozumiesz jego reakcję, i przyznaj, że można było lepiej sformułować zaproszenie.",
+   [
+    "I can see why you thought that. I could’ve put it better.|Rozumiem, dlaczego tak pomyślałeś. Mogłem to lepiej ująć.",
+    "I can see why you thought that. Alex could’ve explained it better.|Rozumiem, dlaczego tak pomyślałeś. Alex mógł to lepiej wyjaśnić.",
+    "I could’ve put it better, but I can’t see how you got that impression.|Mogłem to lepiej ująć, ale nie rozumiem, skąd takie wrażenie."
+   ],
+   [
+    "",
+    "You acknowledge his reaction but put the responsibility on Alex. Who wrote the invitation?|Okazujesz zrozumienie, ale przerzucasz odpowiedzialność na Alexa. Kto napisał zaproszenie?",
+    "You take responsibility, then say you can’t understand his reaction.|Bierzesz odpowiedzialność za swoje słowa, ale potem mówisz, że nie rozumiesz jego reakcji."
+   ],
+   [
+    "Notice who is taking responsibility in each reply.|Zwróć uwagę, kto bierze odpowiedzialność w każdej odpowiedzi.",
+    "To put something a certain way means to express it in particular words.|„To put something a certain way” oznacza „ująć coś w określony sposób”.",
+    "Look for a reply that accepts his interpretation and admits your wording could have been clearer.|Poszukaj odpowiedzi, w której uznajesz jego interpretację i przyznajesz, że Twoje słowa mogły zabrzmieć niejasno."
+   ]
+  ],
+  [
+   "I’ll be there! My train’s running late, though. If I miss the start, please go ahead without me. Any chance of saving me some dinner?|Będę! Mój pociąg ma jednak opóźnienie. Jeśli nie zdążę na początek, zacznijcie beze mnie. Odłożycie mi coś do jedzenia?",
+   "Agree to both requests. Dinner is at six, even if Jamie is still on the train.|Zgódź się na obie prośby. Kolacja zaczyna się o szóstej, nawet jeśli Jamie będzie jeszcze w pociągu.",
+   [
+    "We’ll get started at six and put a plate aside for you.|Zaczniemy o szóstej i odłożymy dla Ciebie porcję.",
+    "We’ll hold off until you get here so we can all eat together.|Zaczekamy z kolacją, aż dotrzesz, żebyśmy mogli zjeść razem.",
+    "We’ll get started at six and keep a seat free for you.|Zaczniemy o szóstej i zostawimy dla Ciebie wolne miejsce."
+   ],
+   [
+    "",
+    "That’s considerate, but he specifically asked you to start without him.|To miły gest, ale Jamie wyraźnie prosił, żeby zacząć bez niego.",
+    "A place at the table doesn’t guarantee there’ll be any food left.|Wolne miejsce przy stole nie gwarantuje, że zostanie coś do jedzenia."
+   ],
+   [
+    "Jamie is asking for two different things.|Jamie ma dwie różne prośby.",
+    "To hold off means to wait before doing something.|„To hold off” oznacza „wstrzymać się z czymś”.",
+    "What needs to be saved for Jamie, apart from his seat?|Co trzeba zostawić dla Jamiego oprócz miejsca przy stole?"
+   ]
+  ]
+ ]
+];
+const confirmed=["Cake it is, then! See you soon.|W takim razie przyniosę ciasto! Do zobaczenia.","Thanks! I’ll text you when I’m on my way from the station.|Dzięki! Napiszę, gdy będę już w drodze z dworca."];
 const after=["One more thing. Emma’s bringing Sam. Can you check where we’re sitting? I’ve left a note in your notebook.|Jeszcze jedno. Emma przyjdzie z Samem. Sprawdzisz, gdzie mamy usiąść? W notatniku masz moją wiadomość.","Oh, and a heads-up. Emma’s bringing Sam. I’ve put a note about the seating arrangements in your notebook. Good luck keeping everyone happy!|Aha, uprzedzam, że Emma przyjdzie z Samem. W notatniku masz moją wiadomość o tym, kto gdzie chciałby siedzieć. Powodzenia w dogadzaniu wszystkim!"];
 const tone='"Come if you want" is grammatically correct. Depending on the context and tone, it can sound less enthusiastic than "I\'d love you to come."|„Come if you want” jest poprawne gramatycznie. W zależności od kontekstu i tonu może jednak zabrzmieć mniej entuzjastycznie niż „I’d love you to come”.';
-const warmer='That works. “Of course I want you to come! I just meant there was no pressure” sounds warmer and explains what you meant.|Ta odpowiedź jest w porządku. „Of course I want you to come! I just meant there was no pressure” brzmi serdeczniej i wyjaśnia intencję.';
 const call=[
-["Hi! Sam is coming with me. Is that OK?|Cześć! Sam przyjdzie ze mną. Może być?","Is it a problem if Sam comes?|Czy to problem, jeśli Sam przyjdzie?",["Not at all! There's enough food for everyone.|Ależ skąd! Jedzenia wystarczy dla wszystkich.","No problem. We can find another chair.|Nie ma problemu. Znajdziemy jeszcze jedno krzesło.","I don't really want another guest.|Właściwie nie chcę kolejnego gościa."]],
-["Hi! Slight change of plan. Sam's coming with me. I hope that's all right.|Cześć! Mała zmiana planów. Sam przyjdzie ze mną. Mam nadzieję, że to nie problem.","Are you sure it's not too much trouble?|Na pewno nie sprawi to za dużo kłopotu?",["Not at all. We've got enough food, and we can make room for one more.|Ależ skąd. Mamy dość jedzenia i znajdziemy miejsce dla jeszcze jednej osoby.","It's a bit last-minute, but I'm sure we can work something out.|Trochę późno się dowiaduję, ale na pewno coś wymyślimy.","I suppose we'll have to manage somehow.|Chyba będziemy musieli jakoś sobie poradzić."]]];
+["Hi! Sam is coming with me. Is that OK?|Cześć! Sam przyjdzie ze mną. Może być?","Is it a problem if Sam comes?|Czy to problem, jeśli Sam przyjdzie?",["Not at all! He’s got a seat and there’s enough food for everyone.|Ależ skąd! Ma gdzie usiąść, a jedzenia wystarczy dla wszystkich.","No problem. We’ve got a chair for him. Could he bring his own dinner?|Nie ma problemu. Mamy dla niego krzesło. Czy może przynieść własną kolację?","There’s plenty of food. Can you bring a chair for him?|Jedzenia jest mnóstwo. Możesz przynieść dla niego krzesło?"]],
+["Hi! Slight change of plan. Sam's coming with me. I hope that's all right.|Cześć! Mała zmiana planów. Sam przyjdzie ze mną. Mam nadzieję, że to nie problem.","Are you sure it's not too much trouble?|Na pewno nie sprawi to za dużo kłopotu?",["It’s no trouble at all. We’ve set a place for Sam and there’s more than enough to eat.|To żaden kłopot. Nakrycie dla Sama jest już na stole, a jedzenia mamy aż nadto.","We’ve got a seat for him. Could you pick up something for him to eat on the way?|Mamy dla niego miejsce. Możesz po drodze kupić mu coś do jedzenia?","There’s plenty of food to go round. Would you mind bringing a folding chair, just in case?|Jedzenia wystarczy dla wszystkich. Czy możesz na wszelki wypadek przynieść składane krzesło?"]]];
 const tableItems=[
 ["Knives|Noże","There are six on the table.|Na stole jest sześć noży.","There’s one at each of the five places, plus a spare on the tray.|Przy każdym z pięciu nakryć jest jeden nóż, a na tacy leży jeszcze jeden."],
 ["Forks|Widelce","There are five on the table.|Na stole jest pięć widelców.","There are six in the drawer, but one has a bent handle and can’t be used.|W szufladzie jest sześć widelców, ale jeden ma wygięty trzonek i nie nadaje się do użytku."],
@@ -750,17 +1069,11 @@ const endings=[
 
 
 
+
+
 'use strict';
 // Natural English. Keys remain identical across versions.
 intro[1][1]="Alex took all the name tags off to rewrite them more neatly and promptly forgot which was which. All you've got to go on is what he remembers about wrapping the presents.|Alex zdjął wszystkie zawieszki, żeby ładniej wypisać imiona, i od razu zapomniał, co jest dla kogo. Musi Ci wystarczyć to, co pamięta z pakowania.";
-recipe[1]=[
-"Put the flour, butter and sugar into a large bowl, then crack in an egg.|Do dużej miski wsyp mąkę i cukier, dodaj masło i wbij jajko.",
-"Mix the ingredients, then bring the dough together into a smooth ball.|Wymieszaj składniki i uformuj z ciasta gładką kulę.",
-"Dust the worktop with flour and roll the dough out until it’s about as thick as a pound coin.|Oprósz blat mąką i rozwałkuj ciasto na grubość monety jednofuntowej.",
-"Cut stars out of the thin sheet of dough and transfer them to a baking tray.|Z cienkiego płata ciasta wytnij gwiazdki i przełóż je na blachę.",
-"Slide the tray into a preheated oven and bake until the edges start to turn golden.|Wsuń blachę do nagrzanego piekarnika i piecz, aż brzegi zaczną się rumienić.",
-"Once the tray is out of the oven, leave the stars on a wire rack to cool completely before icing them.|Po wyjęciu blachy z piekarnika zostaw gwiazdki na kratce do całkowitego ostygnięcia, zanim pokryjesz je lukrem."
-];
 giftClues[1]=[
 "I put a FRAGILE sticker on just two parcels. One contains the only gift that needs charging. The other contains the one with a handle.|Naklejkę „Ostrożnie!” umieściłem tylko na dwóch paczkach. W jednej jest jedyny prezent wymagający ładowania, a w drugiej ten z uchwytem.",
 "Neither Emma's parcel nor Grandma's has a sticker on it.|Ani na paczce Emmy, ani na paczce babci nie ma naklejki.",
@@ -776,19 +1089,6 @@ const giftWhy=[
 "Grandma's parcel has no sticker. Could she wear the gift you've chosen? Only two people can do that.|Na paczce babci nie ma naklejki. Czy może założyć wybrany prezent? Tylko dwie osoby mogą to zrobić.",
 "Oliver's parcel has a sticker, but his gift isn't something he can wear.|Na paczce Olivera jest naklejka, ale jego prezentu nie da się założyć."
 ];
-chats[1][0][1][2]="Honestly, I’m happy to leave it entirely up to you.|Naprawdę, decyzję zostawiam tobie.";
-chats[1][0][2][2]="I know it's up to me. I just can't tell whether you'd actually like me there.|Wiem, że to moja decyzja. Po prostu nie wiem, czy naprawdę chcesz, żebym tam był.";
-chats[1][1][1][2]="Well, at least you know what I meant now.|No cóż, przynajmniej teraz wiesz, o co mi chodziło.";
-chats[1][1][2][2]="I do. I just feel a bit silly for asking now.|Tak. Tylko teraz trochę mi głupio, że zapytałem.";
-const repairChoices=[
- [fixes[0],"Sorry about the confusion. Let me know what you decide.|Przepraszam za zamieszanie. Daj znać, co zdecydujesz.","No rush. I'll keep a seat free in case you change your mind.|Nie ma pośpiechu. Zostawię wolne miejsce, gdybyś zmienił zdanie."],
- [fixes[1],"I’m sorry you took it that way. Shall we say six?|Przykro mi, że tak to odebrałeś. To co, umawiamy się na szóstą?","You’ve had a long day. Let’s forget about it and enjoy tonight.|Masz za sobą długi dzień. Zapomnijmy o tym i cieszmy się wieczorem."]
-];
-const repairFeedback=[
- "You're still leaving the decision to Jamie. He wants to know how you feel about him coming.|Nadal zostawiasz decyzję Jamiemu. On chce wiedzieć, czy zależy Ci na jego obecności.",
- "That puts the misunderstanding down to Jamie. Try taking some responsibility for how your message sounded.|Tak przerzucasz winę za nieporozumienie na Jamiego. Spróbuj wziąć część odpowiedzialności za to, jak zabrzmiała Twoja wiadomość."
-];
-call[1][2][2]="We should be able to squeeze him in, provided nobody else decides to turn up.|Pewnie jakoś go wciśniemy, o ile nikt więcej nie postanowi się pojawić.";
 const dilemma=[
  {ask:"Three guests will sit side by side. On the plan, the window is on the left, next to seat 1. Read each row from left to right. Which arrangement fits Jamie’s note?|Trzy osoby usiądą obok siebie. Na planie okno jest po lewej, tuż przy miejscu nr 1. Czytaj każdy rząd od lewej do prawej. Który układ pasuje do wiadomości Jamiego?",
  choices:seats,
@@ -814,7 +1114,7 @@ const editions=[
 const bookWhy=["The cover and print size fit. What did the editor leave out?|Oprawa i wielkość druku się zgadzają. Co pominął redaktor?","","The wording and cover fit. What might Grandma still have to reach for?|Tekst i oprawa się zgadzają. Po co babcia nadal musiałaby sięgać?","Did Alex buy that binding, or did he only consider it? Read “I’d have gone for…” again.|Czy Alex wybrał tę oprawę, czy tylko ją rozważał? Przeczytaj jeszcze raz fragment „I’d have gone for…”."]; 
 const extraHints={
  1:["Sort the parcels into two groups according to their stickers.|Podziel paczki według tego, czy mają naklejkę.","Which item can be worn AND needs charging?|Który przedmiot da się założyć i trzeba go ładować?","Ben has a sticker and can wear his gift. Which other person has a sticker, and which of the two marked parcels is left?|Ben ma naklejkę i może założyć swój prezent. Kto jeszcze ma naklejkę i która z dwóch oznaczonych paczek zostaje?"],
- 4:["Two clues come from Grandma. A third comes from the order form.|Babcia podaje dwie wskazówki. Trzecią znajdziesz na zamówieniu.","Abridged = skrócony · Binding = oprawa · I’d have gone for = Wybrałbym","The hardback was Alex’s first idea. He changed his mind. Now rule out small print and cuts to the text.|Alex początkowo myślał o twardej oprawie, ale zmienił zdanie. Wyklucz też drobny druk i skróty w tekście."],
+ 4:["Two clues come from Grandma. A third comes from the order form.|Babcia podaje dwie wskazówki. Trzecią znajdziesz na zamówieniu.","Abridged = skrócony · Unabridged = bez skrótów · Binding = oprawa","The hardback was Alex’s first idea. He changed his mind. Now rule out small print and cuts to the text.|Alex początkowo myślał o twardej oprawie, ale zmienił zdanie. Wyklucz też drobny druk i skróty w tekście."],
  5:["Treat two symbols as a pair whose order can't change.|Potraktuj dwa symbole jako parę o ustalonej kolejności.","Immediately after means there is no gap. One symbol between means the positions differ by two.|„Immediately after” oznacza bezpośrednio po. Jeden symbol pomiędzy oznacza różnicę dwóch pozycji.","Try the bell in third place. Where must the snowflake go if there is exactly one symbol between them?|Spróbuj umieścić dzwonek na trzeciej pozycji. Gdzie wtedy musi być płatek, skoro dzieli je dokładnie jeden symbol?"]
 };
 const mealHints=[
@@ -822,21 +1122,16 @@ const mealHints=[
  ["Count only the items you could use straight away.|Policz tylko rzeczy, których możesz użyć od razu.","All but one = wszystkie oprócz jednej · Half a dozen = sześć","You need six of each. Leave out anything damaged, wet or dirty.|Potrzebujesz po sześć sztuk. Pomiń rzeczy uszkodzone, mokre lub brudne."],
  ["Which chair was damaged before the swap?|Które krzesło było uszkodzone przed zamianą?","The one that used to be there = to, które wcześniej tam stało · Swap = zamienić miejscami","Follow the chair that was in the hallway before the swap. Where is it now?|Sprawdź, dokąd trafiło krzesło, które przed zamianą stało w przedpokoju."],
  ["Work out the side first, then the height.|Najpierw ustal stronę, potem wysokość.","On either side = po obu stronach · Beneath = pod","Reach down on the left.|Sięgnij nisko po lewej."],
- ["Emma is worried about causing trouble.|Emma martwi się, że sprawia kłopot.","Make room for = zrobić miejsce dla · Provided = pod warunkiem że","Two replies reassure Emma. Avoid making a dig about extra guests.|Dwie odpowiedzi uspokoją Emmę. Unikaj uszczypliwości o dodatkowych gościach."]
+ ["Emma is worried about causing trouble.|Emma martwi się, że sprawia kłopot.","A request can sound polite and still give Emma an extra job.|Nawet uprzejma prośba może oznaczać dla Emmy dodatkowe zadanie.","Look for a reply that covers both food and seating without asking for a favour.|Poszukaj odpowiedzi o jedzeniu i miejscu przy stole bez proszenia o przysługę."]
 ];
 evidence[0][0]="The chair by the front door is broken. All the kitchen chairs are in use. Take the chair from the room where Alex works at his desk.|Krzesło przy drzwiach wejściowych jest zepsute. Wszystkie krzesła kuchenne są zajęte. Weź krzesło z pokoju, w którym Alex pracuje przy biurku.";
 evidence[0][1]="Grandma’s book is full of short tales about the coldest season of the year. There’s another copy in the study. Look behind it later.|Książka babci to zbiór krótkich opowieści o najzimniejszej porze roku. Drugi egzemplarz jest w gabinecie. Zajrzyj później za niego.";
 
-speech[1][1]="Which clue helped you identify Ben’s present? If Alex couldn’t remember who had the stickers, could you still solve the puzzle? Explain.";
-speech[1][3]="A British friend at a Polish Christmas Eve dinner points to the extra place and whispers, “Are we still waiting for someone?” How would you explain the tradition and make them feel welcome?";
-speech[1][4]="A shop assistant offers you the Cedar Press edition. How would you turn it down politely and explain what Grandma needs?";
 
 
 giftClues[0][1]="Ben can listen to music with his present.|Dzięki swojemu prezentowi Ben może słuchać muzyki.";
 hints[1][1]="To wear = nosić na sobie · Listen to = słuchać";
 hints[4][1]="Tale = opowieść · Season = pora roku";
-chats[1][1][1][0]="No worries. I should have made myself clearer.|Nie ma sprawy. To ja wyraziłem się niejasno.";
-chats[1][1][1][1]="Don’t worry about it. Text messages can be tricky.|Nie przejmuj się. SMS-y łatwo źle zrozumieć.";
 
 
 const simpleTableHints=[
@@ -844,7 +1139,9 @@ const simpleTableHints=[
 ["Count the items in each group.|Policz rzeczy w każdej grupie.","One more = jeszcze jeden · A tray = taca","Choose the groups with only five items.|Wybierz grupy, w których jest tylko pięć sztuk."],
 ["Read the last sentence of the kitchen note again.|Przeczytaj jeszcze raz ostatnie zdanie notatki z kuchni.","A spare chair = dodatkowe krzesło","Where does Alex work at his desk?|Gdzie Alex pracuje przy biurku?"],
 ["Which thing keeps milk cold?|Co chłodzi mleko?","Next to = obok","Look beside the fridge.|Sprawdź obok lodówki."],
-["Emma wants to know if Sam is welcome.|Emma chce wiedzieć, czy Sam jest mile widziany.","Not at all = ależ skąd","Choose a friendly reply that offers a solution.|Wybierz życzliwą odpowiedź, która podsuwa rozwiązanie."]];
+["Emma wants to know if Sam is welcome.|Emma chce wiedzieć, czy Sam jest mile widziany.","Not at all = ależ skąd","Sam needs a chair and dinner. You already have both.|Sam potrzebuje krzesła i kolacji. Masz już jedno i drugie."]];
+
+
 
 
 
@@ -852,12 +1149,17 @@ const simpleTableHints=[
 const app=document.querySelector('#app'),modal=document.querySelector('#modal'),key='polyglot.B149.v1';
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const opts=()=>shuffle([0,1,2]),six=[0,1,2,3,4,5];
+function replyOrder(){
+ const rows=[opts(),opts(),opts(),opts()];
+ if(rows.slice(0,3).every(row=>row.indexOf(0)===rows[0].indexOf(0)))rows[2].push(rows[2].shift());
+ return rows
+}
 function challengeOrders(){
- return {meal:[opts(),shuffle(six),opts(),shuffle([0,1,2,3])],editions:shuffle([0,1,2,3]),repair:[opts(),opts()]}
+ return {meal:[opts(),shuffle(six),opts(),shuffle([0,1,2,3])],editions:shuffle([0,1,2,3])}
 }
 function fresh(l,m){
  let order=shuffle(six);if(order.join('')==='012345')order.reverse();
- return {l,m,tableV6:true,studyV5:true,speakingV5:true,challenge:l?challengeOrders():null,page:'intro',done:[],visited:[],h:six.map(()=>0),cards:[],wordOrder:mixWords(),choice:null,order,assign:[-1,-1,-1,-1],chat:[],turn:0,fix:false,options:[opts(),opts(),opts()],guest:0,dishes:[],seen:[],studyWords:mixWords([0,1,2,3,4]),studyChoice:null,shelf:false,code:'',tries:0,jokes:[],last:-1,pl:false,feedback:'',positive:false}
+ return {l,m,tableV6:true,studyV5:true,speakingV5:true,challenge:l?challengeOrders():null,page:'intro',done:[],visited:[],h:six.map(()=>0),cards:[],wordOrder:mixWords(),choice:null,order,assign:[-1,-1,-1,-1],chat:[],messagesV9:true,turn:0,options:replyOrder(),guest:0,dishes:[],seen:[],studyWords:mixWords([0,1,2,3,4]),studyChoice:null,shelf:false,code:'',tries:0,twoJokes:true,last:-1,pl:false,feedback:'',positive:false}
 }
 let saved,canSave=true;
 try{localStorage.setItem(key+'.test','1');localStorage.removeItem(key+'.test');saved=JSON.parse(localStorage.getItem(key));if(!Array.isArray(saved?.done))saved=null}catch{canSave=false}
@@ -873,6 +1175,30 @@ if(!s.tableV6){
 if(!Array.isArray(s.h)||s.h.length!==6)s.h=six.map(()=>0);
 if(!Number.isInteger(s.guest)||s.guest<0||s.guest>4)s.guest=0;
 if(s.l&&!s.challenge.meal)s.challenge.meal=challengeOrders().meal;
+// Saved games from before the three-message conversation.
+function thread(level,turns){
+ const data=chats[level],rows=[];
+ for(let i=0;i<turns;i++)rows.push(['You',data[i][2][0]],['Jamie',data[i+1]?.[0]??confirmed[level]]);
+ return rows
+}
+if(!s.messagesV9){
+ s.turn=s.done.includes(2)?2:0;s.chat=thread(s.l,s.done.includes(2)?3:0);
+ s.options=replyOrder();s.messagesV9=true;delete s.fix;
+ s.h[2]=0;if(s.page===2||s.page===3&&s.guest===4)s.feedback='';
+ if(s.done.includes(3))s.reply=0;
+}
+
+// Recreate the current recipe card when a game saved with older wording is resumed.
+for(const game of [s,s.original]){
+ if(game&&!game.twoJokes){
+  game.last=game.last===1?0:game.last===2?1:-1;game.twoJokes=true;delete game.jokes;
+  if(game.page===3&&game.guest===4&&!game.done.includes(3))game.feedback='';
+ }
+ if(game?.page===0&&game.feedback?.startsWith('Card found! ')&&game.cards.length){
+  const [en,pol]=recipe[game.l][game.order[game.cards.at(-1)]].split('|');
+  game.feedback='Card found! '+en+'|Karta znaleziona! '+pol;
+ }
+}
 const count=()=>s.done.length, done=i=>s.done.includes(i), available=i=>i<3||i===3&&done(0)&&done(2)||i===4&&[0,1,2,3].every(done)||i===5&&[0,1,2,3,4].every(done);
 function save(){if(home)return;s.pl=pl;saved=s;try{localStorage.setItem(key,JSON.stringify(s))}catch{canSave=false}}
 const icons={
@@ -898,9 +1224,71 @@ const tag=t=>`<div class="tag">${t}</div>`;
 const feedback=()=>s.feedback?`<div class="response ${s.positive?'ok':''}" role="status">${tr(s.feedback)}</div>`:'';
 const noteText=()=>icon('note')+'Notebook';
 const step=()=>Number.isInteger(s.page)&&!home;
+
+// A replay has its own working state and one untouched return point.
+const lastPart=[1,0,2,4,1,0];
+const partOf=q=>[q.cards.length===6?1:0,0,q.turn,q.guest,q.shelf?1:0,0][q.page];
+function backControl(){
+ if(home)return '';
+ return b('back','<span aria-hidden="true">←</span> '+(pl?'Wstecz':'Back'),'goBack','aria-label="'+(pl?'Wstecz':'Back')+'"')
+}
+function exitReplay(map=false){
+ if(!s.original)return;
+ s=s.original;drag=-1;
+ if(map)return go('map');
+ render(true)
+}
+function replay(i,part){
+ const original=s.original||s;
+ const q=JSON.parse(JSON.stringify(original)),j=q.done.indexOf(i);
+ if(j>=0)q.done=q.done.slice(0,j);
+ q.page=i;q.original=original;q.h[i]=0;q.feedback='';q.positive=false;
+ delete q.miss;drag=-1;
+ if(i===0){
+  q.cards=part?[...six]:[];q.choice=null;q.textMode=false;
+  q.order=shuffle(six);if(q.order.join('')==='012345')q.order.reverse();
+  q.wordOrder=mixWords()
+ }
+ if(i===1)q.assign=[-1,-1,-1,-1];
+ if(i===2){q.turn=part;q.chat=thread(q.l,part);q.options=replyOrder()}
+ if(i===3){q.guest=part;q.dishes=part>=2?[1,4,5]:[];delete q.reply}
+ if(i===4){
+  q.seen=part?[0,1,2,3,4]:[];q.shelf=!!part;q.studyChoice=null;q.studyText=false;
+  q.studyWords=mixWords([0,1,2,3,4])
+ }
+ if(i<4){q.seen=[];q.shelf=false}
+ q.code='';q.tries=0;
+ s=q;render(true)
+}
+function goBack(){
+ if(s.page==='intro')return handle('home');
+ if(s.page==='end')return go(5);
+ if(s.page==='map'){
+  if(Number.isInteger(s.lastRoom)&&!done(s.lastRoom)&&available(s.lastRoom))return go(s.lastRoom);
+  const last=Number.isInteger(s.lastRoom)&&done(s.lastRoom)?s.lastRoom:s.done.at(-1);
+  if(last!=null)return replay(last,lastPart[last]);
+  return go('intro')
+ }
+ if(!step())return;
+ if(done(s.page))return replay(s.page,lastPart[s.page]);
+ if(partOf(s)>0)return replay(s.page,partOf(s)-1);
+ if(!s.original&&Number.isInteger(s.lastRoom)&&s.lastRoom!==s.page&&!done(s.lastRoom)&&available(s.lastRoom))return go(s.lastRoom);
+ const prev=s.done.at(-1);
+ if(prev!=null)return replay(prev,lastPart[prev]);
+ if(s.original)return exitReplay(true);
+ return go('map')
+}
+function practiceBar(){
+ return s.original?'<div class="practiceBar"><span>'+(pl?'Powtórka':'Practice')+'</span>'+b('returnGame',(pl?'Wróć do gry':'Return to game')+' →','returnGame')+'</div>':''
+}
+function chapterButtons(i){
+ if(s.original)return primary('returnGame',pl?'Wróć do gry':'Return to game')+b('again',pl?'Powtórz cały etap':'Replay chapter','again');
+ return primary(i===4?'room:5':'map',i===4?'Go to the lock':i===0?(pl?'Dalej · Mapa domu':'Continue to the map'):'Back to the map')+b('again',pl?'Powtórz cały etap':'Replay chapter','again')
+}
+
 function header(){
  return `<header><div>${b('home','POLYGLOT','logo','aria-label="Polyglot · Home"')}${home?'':`<span class="meta">${s.l?'B1–B2':'A2'} · ${s.m?'Guided':'Solo'} &nbsp; / &nbsp; ${count()} of 6</span>`}
- <nav>${!home&&s.page!=='map'?b('map',icon('map')+'Map'):''}${step()&&!done(s.page)?b('hint',icon('hint')+'Hint'):''}${b('note',noteText())}${b('pl','PL','pl','aria-label="Show Polish help" aria-pressed="'+pl+'"')}</nav></div></header>${canSave?'':'<div class="warn">Progress can only be kept in this tab. <span lang="pl">Zapis lokalny jest niedostępny.</span></div>'}`
+ <nav>${backControl()}${!home&&s.page!=='map'?b('map',icon('map')+'Map'):''}${step()&&!done(s.page)?b('hint',icon('hint')+'Hint'):''}${b('note',noteText())}${b('pl','PL','pl','aria-label="Show Polish help" aria-pressed="'+pl+'"')}</nav></div>${home?'':practiceBar()}</header>${canSave?'':'<div class="warn">Progress can only be kept in this tab. <span lang="pl">Zapis lokalny jest niedostępny.</span></div>'}`
 }
 const ornament=`<div class="ornament" aria-hidden="true"><i></i>${icon(2)}<i></i></div>`;
 function start(){
@@ -941,8 +1329,8 @@ function currentNotes(){
  if(!isActiveRoom())return [];
  switch(s.page){
  case 0:return [['Kitchen · Recipe',s.cards.length<6?'Match each number to a different word. Choose a number or a word, then open Hint for help with that object.|Połącz każdy numer z inną nazwą. Zaznacz numer lub słowo i kliknij Hint, aby dostać wskazówkę do tego przedmiotu.':'Think about how the dough changes from a ball to a flat sheet and then to biscuits.|Zastanów się, jak z kuli ciasta powstaje cienki płat, a potem ciastka.']];
+ case 2:{let m=chats[s.l][s.turn];return [['Jamie · Messages',m[0]],['Your goal',m[1]]]}
  case 1:return [['Living room · Gift tags',giftClues[s.l].map(t=>p(t)).join(''),true]];
- case 2:return [['Jamie · Messages',s.fix?s.chat.at(-1)[1]:chats[s.l][s.turn][0]]];
  case 3:return [tableClue()];
  case 4:return [...(!s.shelf?[['Study · Message',searchMsg[s.l]]]:[]),['Living room · Grandma’s book',evidence[s.l][1]],...(hasSlip()?[['Desk · Order form',orderSlip]]:[])];
  case 5:return [['The folded note',evidence[s.l][4]]];
@@ -960,65 +1348,27 @@ function notebook(){
  const rest=archive&&current.length?'<details class="pastNotes"><summary>'+(pl?'Wcześniejsze notatki':'Earlier notes')+'</summary>'+archive+'</details>':archive;
  return focus+(s.page===5?collected():'')+rest+(!focus&&!rest?p('Your clues will appear here.|Tu pojawią się Twoje wskazówki.'):'')+(s.page!==5?collected():'')+'<p class="progressNote">'+count()+' / 6 completed</p>'
 }
-function roomHelp(){return '<div class="roomHelp">'+b('note',noteText())+b('hint',icon('hint')+(pl?'Podpowiedź':'Hint'))+'</div>'}
-const b1b2StuckHints={
-  "recipe": [
-    "Separate making the dough from shaping and baking it. Which cards describe making it?|Oddziel przygotowanie ciasta od wykrawania ciastek i pieczenia. Które karty opisują przygotowanie ciasta?",
-    "First get everything into the bowl. You can only roll the dough out once it holds together.|Najpierw włóż składniki do miski. Ciasto można rozwałkować dopiero wtedy, gdy jest już zwarte.",
-    "Look at the last two cards. The biscuits need to be baked, then cool down before you add the icing.|Spójrz na dwa ostatnie kroki. Ciastka trzeba upiec, a przed polukrowaniem ostudzić."
-  ],
-  "gifts": [
-    "First, work out which two gifts had stickers. Don’t match them to people yet.|Najpierw ustal, które dwa prezenty miały naklejki. Na razie nie przypisuj ich osobom.",
-    "Think of two things you can wear. In English, you can wear something on your head as well as on your body.|Pomyśl o dwóch rzeczach, które można nosić. Po angielsku wear dotyczy także tego, co ma się na głowie lub na uszach.",
-    "Compare Emma and Ben. Both can wear their gifts, but only one of them has a sticker on the parcel.|Porównaj Emmę i Bena. Oboje mogą założyć swój prezent, ale tylko jedno z nich ma naklejkę na paczce."
-  ],
-  "ask": [
-    "Jamie isn’t asking for permission. He wants to know whether you’d be glad to see him.|Jamie nie pyta o pozwolenie. Chce wiedzieć, czy ucieszysz się, gdy przyjdzie.",
-    "Look for a reply that makes your invitation sound sincere.|Poszukaj odpowiedzi, która pokaże, że zaproszenie jest szczere.",
-    "A warm reply says clearly that you want him there. It can also explain why the first message sounded so casual.|Serdeczna odpowiedź mówi wprost, że chcesz, żeby przyszedł. Możesz też wyjaśnić, czemu pierwsza wiadomość brzmiała tak swobodnie."
-  ],
-  "follow": [
-    "Jamie has just apologised. Think about how to put him at ease.|Jamie właśnie przeprosił. Pomyśl, jak go uspokoić.",
-    "Read too much into it means to see a meaning that may not be there.|Read too much into it oznacza doszukiwać się znaczenia, którego może nie być.",
-    "Look for a reply that accepts the apology or explains the misunderstanding without blaming Jamie.|Poszukaj odpowiedzi, która przyjmuje przeprosiny lub wyjaśnia nieporozumienie bez obwiniania Jamiego."
-  ],
-  "count": [
-    "Make six tally marks for one kind of item at a time. Include spares if they’re ready to use.|Licz każdy rodzaj osobno, do sześciu. Uwzględnij zapasowe sztuki, jeśli można ich od razu użyć.",
-    "A pair is two and half a dozen is six. All but one means all except one.|A pair to dwie sztuki, half a dozen to sześć. All but one znaczy wszystkie oprócz jednej.",
-    "Try the glasses first as a warm-up: four plus a pair is enough. Now look for three groups with only five usable items.|Zacznij od szklanek: cztery i para dają wystarczającą liczbę. Poszukaj teraz trzech grup, w których można użyć tylko pięciu sztuk."
-  ],
-  "chair": [
-    "Draw two columns: before the swap and after the swap. Track each chair, not just each room.|Zrób dwie kolumny: przed zamianą i po zamianie. Śledź los każdego krzesła, nie tylko pomieszczenia.",
-    "Used to be tells you where the chair was before the swap, not where it is now.|Used to be mówi, gdzie krzesło stało przed zamianą, a nie gdzie stoi teraz.",
-    "Find where the damaged chair ended up. The chairs in the kitchen are already in use.|Ustal, dokąd trafiło uszkodzone krzesło. Krzesła w kuchni są już zajęte."
-  ],
-  "plate": [
-    "Imagine standing in front of the fridge. Work out the side before you look for the shelf.|Wyobraź sobie, że stoisz przodem do lodówki. Najpierw ustal stronę, potem półkę.",
-    "The other cupboard is the one without the glasses. Beneath means below.|The other cupboard to druga szafka, ta bez szklanek. Beneath znaczy pod.",
-    "There are only two shelves. If something is below the bowls, which of the two shelves can it be on?|Są tylko dwie półki. Jeśli coś jest pod miskami, na której z nich może leżeć?"
-  ],
-  "edition": [
-    "Make a three-part checklist: print size, binding and whether the text is complete.|Zrób listę trzech cech: wielkość druku, oprawa i to, czy tekst jest pełny.",
-    "Think about why Grandma mentions a magnifying glass and why she wants every word of the original. Unabridged means nothing has been cut.|Pomyśl, dlaczego babcia wspomina o lupie i chce przeczytać każde słowo oryginału. Unabridged oznacza bez skrótów.",
-    "The order form tells you why Alex didn’t choose the hardback. Cross out any edition that fails even one of the three checks.|Z zamówienia dowiesz się, dlaczego Alex nie wybrał twardej oprawy. Skreśl wydania, które nie spełniają choćby jednego z trzech warunków."
-  ],
-  "lock": [
-    "Start with the bell and the Christmas tree. Which one goes first? Keep them together.|Zacznij od dzwonka i choinki. Który symbol jest pierwszy? Nie rozdzielaj tej pary.",
-    "Draw four boxes. Leave exactly one box between the bell and the snowflake. Try the snowflake on either side of the bell.|Narysuj cztery pola. Zostaw dokładnie jedno pole między dzwonkiem a płatkiem. Sprawdź płatek po obu stronach dzwonka.",
-    "What happens if the snowflake goes after the bell? Check whether it ends up next to the tree. Place the star once you’ve found a space for the other three.|Co się stanie, jeśli płatek będzie po dzwonku? Sprawdź, czy nie wypadnie obok choinki. Gwiazdę wstaw, gdy pozostałe trzy symbole będą już na swoich miejscach."
-  ]
-};
+function miniWords(id){
+ const list=glossary[s.l][id];
+ if(!list)return '';
+ const rows=list.map(entry=>{
+  const [en,pol]=entry.split('|');
+  return '<details class="glossEntry"><summary>'+en+'</summary><div lang="pl">'+pol+'</div></details>'
+ }).join('');
+ return '<details class="miniWords" data-words="'+s.l+'-'+id+'"><summary><span>'+(pl?'Słowniczek':'Mini glossary')+'</span><small>EN → PL</small></summary><div class="glossBody"><div class="glossHelp">'+(pl?'Wybierz zwrot, aby odkryć tłumaczenie.':'Choose a phrase to see its Polish meaning.')+'</div>'+rows+'</div></details>'
+}
+function roomHelp(){return miniWords('meal'+s.guest)+'<div class="roomHelp">'+b('note',noteText())+b('hint',icon('hint')+(pl?'Podpowiedź':'Hint'))+'</div>'}
 function popup(type){
  overlay=type;let title,body,i=s.page;
  if(type==='note'){title=pl?'Notatnik':'Evidence notebook';body=notebook()}
- if(type==='help'){title='How to play';body=p(instructions)+p("In the kitchen, match each number in the photo to a word below it. In the study, match all five objects before you open the bookshelf. Use Hint for up to three clues, and PL for Polish help. There's no time limit. In Guided Mode, pause to discuss the questions.|W kuchni połącz każdy numer na zdjęciu z nazwą poniżej. W gabinecie dopasuj wszystkie pięć nazw, żeby przejść do książek. Hint daje do trzech podpowiedzi, a PL włącza polską pomoc. Nie ma limitu czasu. W trybie Guided zatrzymaj się na rozmowę przy pytaniach.")+b('read','Read the prologue','link')}
+ if(type==='help'){title='How to play';body=p(instructions)+p("Open Mini glossary and tap a phrase to see its meaning in Polish. This won’t use a hint.|Rozwiń Słowniczek i wybierz wyrażenie, żeby zobaczyć jego polskie znaczenie. Nie zużyjesz przy tym podpowiedzi.")+p('Back lets you try the previous task again. Use Return to game to pick up where you left off. To repeat a whole chapter, open it on the map and select Replay chapter.|Przycisk Wstecz pozwala powtórzyć poprzednie zadanie. Wybierz Wróć do gry, aby kontynuować od miejsca przerwania. Możesz też otworzyć ukończony etap na mapie i wybrać Powtórz cały etap.')+p("In the kitchen, match each number in the photo to a word below it. In the study, match all five objects before you open the bookshelf. Use Hint for up to three clues, and PL for Polish help. There's no time limit. In Guided Mode, pause to discuss the questions.|W kuchni połącz każdy numer na zdjęciu z nazwą poniżej. W gabinecie dopasuj wszystkie pięć nazw, żeby przejść do książek. Hint daje do trzech podpowiedzi, a PL włącza polską pomoc. Nie ma limitu czasu. W trybie Guided zatrzymaj się na rozmowę przy pytaniach.")+b('read','Read the prologue','link')}
  if(type==='blocked'){title='Still locked';body=p(["Complete the kitchen and messages first.|Najpierw ukończ kuchnię i wiadomości.","Complete the first four locations.|Ukończ pierwsze cztery etapy.","Find the folded note in the study.|Znajdź złożoną notatkę w gabinecie."][blocked-3])}
  if(type==='read'){title='Christmas Eve';body=opening[home?level:s.l].map(p).join('')+p(culture)}
  if(type==='reset'){title='Start again?';body=p('Starting a new game will replace your saved progress.|Rozpoczęcie gry od nowa zastąpi dotychczasowy zapis.')+b('new',pl?'Zacznij od nowa':'Replace saved game','primary')+b('close',pl?'Anuluj':'Cancel','link')}
  if(type==='hint'){title=(pl?'Podpowiedzi':'Hints')+' · '+(i===3?tableSteps[s.guest]:names[i]);let h=s.l?(i===3?mealHints[s.guest]:(extraHints[i]||hints[i])):[...hints[i]];
  if(i===3&&!s.l)h=simpleTableHints[s.guest];
  if(i===4&&!s.shelf){
- if(studyReady())h=["You’ve matched everything. Select View books.|Wszystkie pary są gotowe. Wybierz „View books”.",(s.l?"Look at the order form in your notebook.|Zajrzyj do zamówienia w notatniku.":"Read the note about Grandma’s book in your notebook.|Przeczytaj w notatniku opis książki babci."),(s.l?"Compare the clues with the books.|Porównaj wskazówki z książkami.":"Which title matches the description of Grandma’s book?|Który tytuł pasuje do opisu książki babci?")];
+ if(studyReady())h=["You’ve matched everything. Select View books.|Wszystkie pary są gotowe. Wybierz „View books”.","Look at the order form in your notebook.|Zajrzyj do zamówienia w notatniku.","Compare the clues with the books.|Porównaj wskazówki z książkami."];
  else{
  const k=s.studyChoice?.k??s.studyWords.find(v=>!s.seen.includes(v));
  h=["Look at the objects you haven’t matched. What is each one used for?|Spójrz na pozostałe przedmioty. Do czego służy każdy z nich?",studyDescriptions[k],(k+1)+' · '+spots[1][k][0].replace('|',' = ')]
@@ -1028,13 +1378,10 @@ function popup(type){
  const n=target();
  h=['Look at the shape and material. Pick a number and a word in either order.|Przyjrzyj się kształtowi i materiałowi. Kliknij numer i słowo w dowolnej kolejności.',spots[0][n][0].replace('|',' = '),descriptions[n]]
  }
-if(!s.l){if(i===1)h[1]='To wear = nosić na sobie · Drink from = pić z czegoś';if(i===2)h[1]="I'd love you to come = Bardzo chcę, żebyś przyszedł";if(i===5)h[1]='Directly after = bezpośrednio po'}
+if(!s.l){if(i===1)h[1]='To wear = nosić na sobie · Drink from = pić z czegoś';if(i===5)h[1]='Directly after = bezpośrednio po'}
+ if(i===2)h=chats[s.l][s.turn][4];
  if(i===3&&s.guest===0)h=[s.l?"Jamie wrote the note. Which seat has he got his eye on?|Wiadomość napisał Jamie. Które miejsce sobie upatrzył?":"“I” means Jamie. Which seat is by the window?|„I” to Jamie. Które miejsce jest przy oknie?",h[1],s.l?"Sam has to be beside Emma but can’t sit in the middle. Which end is still free?|Sam chce siedzieć obok Emmy, ale nie w środku. Który koniec jest jeszcze wolny?":"Put Jamie first. Who wants to sit between the other two?|Zacznij od Jamiego. Kto chce siedzieć między pozostałymi osobami?"];
  if(i===3&&s.guest===1)h=[h[0],h[1],s.l?"A bent handle, a wet cloth and a trip to the floor each take one item out of use. Check those three groups.|Wygięty trzonek, mokry materiał i upadek na podłogę wykluczają po jednej sztuce. Sprawdź te trzy grupy.":"Four plus two is enough. Three plus two leaves one missing. Which other groups have only five?|Cztery i dwie sztuki wystarczą. Przy trzech i dwóch brakuje jednej. W których innych grupach jest tylko pięć sztuk?"];
- if(s.l){
-  const nextHint=(i===0&&s.cards.length===6)?'recipe':i===1?'gifts':i===2?(s.turn?'follow':'ask'):i===3?({1:'count',2:'chair',3:'plate'})[s.guest]:(i===4&&s.shelf)?'edition':i===5?'lock':null;
-  if(nextHint)h=b1b2StuckHints[nextHint];
- }
  body=h.slice(0,s.h[i]).map((v,k)=>tag('Hint '+(k+1)+' / 3')+p(v)).join('')+(s.h[i]<3?primary('more',pl?(s.h[i]===2?'Ostatnia podpowiedź':'Kolejna podpowiedź'):(s.h[i]===2?'Show final hint':'Next hint')):'')+b('note',noteText(),'link')}
  modal.innerHTML=`<div class="row">${b('pl','PL','pl','aria-pressed="'+pl+'"')}${b('close',icon('close'),'close','aria-label="Close"')}</div><h2 id="modalHeading">${title}</h2>${body}`;if(!modal.open)modal.showModal();modal.scrollTop=0;modal.querySelector('.close')?.focus({preventScroll:true})
 }
@@ -1059,10 +1406,10 @@ const descriptions=[
  'The long wooden tool with two handles|Długie drewniane narzędzie z dwoma uchwytami',
  'The small metal stars|Małe metalowe gwiazdki',
  'The flat metal pan with a raised edge|Płaskie metalowe naczynie z podwyższonym brzegiem',
- 'The wire grid on the right|Metalowa kratka po prawej'
+ 'The metal grid on the right|Metalowa kratka po prawej'
 ];
 const spots=[
-[['Worktop|Blat',32,68],['Bowl|Miska',14,52],['Rolling pin|Wałek',50,85],['Cookie cutters|Foremki do wykrawania ciastek',65,68],['Baking tray|Blacha',55,47],['Cooling rack|Kratka do studzenia',89,68]],
+[['Worktop|Blat',32,68],['Bowl|Miska',14,52],['Rolling pin|Wałek',50,85],['Cookie cutters|Foremki do ciastek',65,68],['Baking tray|Blacha',55,47],['Cooling rack|Kratka do studzenia',89,68]],
 [['Clock|Zegar',18,16],['Desk|Biurko',14,72],['Armchair|Fotel',76,66],['Bookshelf|Regał',53,36],['Cupboard|Szafka',94,35]]];
 function hunt(){
  const selected=(type,k)=>s.choice?.type===type&&s.choice.k===k;
@@ -1098,16 +1445,16 @@ function studySearch(){
 }
 function editionShelf(){
  const options=s.challenge.editions.map(k=>b('book:'+k,'<span><b>'+tr(editions[k][0])+'</b><small>'+tr(editions[k][1])+'</small></span>','bookpick edition')).join('');
- return '<main class="spread room shelfview"><aside>'+img('study','The bookshelf in the study')+'</aside><article>'+tag('The bookshelf · Four editions')+'<h1>Winter Stories</h1>'+p("Which edition did Alex buy? Use the living room note and the order form in your notebook. Each of the other editions fails one of the three tests.|Które wydanie kupił Alex? Porównaj notatkę z salonu z zamówieniem w notatniku. Każde z pozostałych wydań spełnia tylko dwa z trzech warunków.")+b('note',noteText())+'<div class="booklist editions">'+options+'</div>'+feedback()+b('backStudy',pl?'Wróć do gabinetu':'Back to the study','link')+'</article></main>'
+ return '<main class="spread room shelfview"><aside>'+img('study','The bookshelf in the study')+'</aside><article>'+tag('The bookshelf · Four editions')+'<h1>Winter Stories</h1>'+p("Which edition did Alex buy? Use the living room note and the order form in your notebook. Each of the other editions fails one of the three tests.|Które wydanie kupił Alex? Porównaj notatkę z salonu z zamówieniem w notatniku. Każde z pozostałych wydań spełnia tylko dwa z trzech warunków.")+b('note',noteText())+miniWords('books')+'<div class="booklist editions">'+options+'</div>'+feedback()+b('backStudy',pl?'Wróć do gabinetu':'Back to the study','link')+'</article></main>'
 }
 function bookshelf(){
  if(s.l)return editionShelf();
  const options=books.map((title,k)=>b('book:'+k,icon('note')+'<span>'+title+'</span>','bookpick')).join('');
- return '<main class="spread room shelfview"><aside>'+img('study','The bookshelf in the study')+'</aside><article>'+tag('Chapter 05 · The study')+'<h1>The bookshelf</h1>'+p("Which book is Grandma getting for Christmas? Choose the title to look behind it.|Którą książkę babcia dostanie na święta? Wybierz tytuł, żeby zajrzeć za książkę.")+'<div class="booklist">'+options+'</div>'+feedback()+p("Check the description in your notebook.|Sprawdź opis w notatniku.")+'<div class="row">'+b('note',noteText())+b('backStudy',pl?'Wróć do gabinetu':'Back to the study','link')+'</div></article></main>'
+ return '<main class="spread room shelfview"><aside>'+img('study','The bookshelf in the study')+'</aside><article>'+tag('Chapter 05 · The study')+'<h1>The bookshelf</h1>'+p("Which book is Grandma getting for Christmas? Choose the title to look behind it.|Którą książkę babcia dostanie na święta? Wybierz tytuł, żeby zajrzeć za książkę.")+miniWords('books')+'<div class="booklist">'+options+'</div>'+feedback()+p("Check the description in your notebook.|Sprawdź opis w notatniku.")+'<div class="row">'+b('note',noteText())+b('backStudy',pl?'Wróć do gabinetu':'Back to the study','link')+'</div></article></main>'
 }
 const talk=i=>s.m?`<section class="talk">${tag('Pause & speak')}${p(speech[s.l][i])}</section>`:'';
 const bubble=(a,t)=>`<div class="bubble ${a==='You'?'me':''}"><b>${a}</b>${tr(t)}</div>`;
-function historyView(){return bubble('Jamie',chats[s.l][0][0])+s.chat.map(([a,t])=>a==='Tip'?p(t):bubble(a,t)).join('')}
+function historyView(){return bubble('Jamie',chats[s.l][0][0])+s.chat.map(([a,t])=>bubble(a,t)).join('')}
 function reasoning(i){
  if(!s.l)return '';
  const why=[
@@ -1119,19 +1466,20 @@ function reasoning(i){
  ];
  return why[i]?'<details><summary>Why does it work?</summary>'+p(why[i])+'</details>':''
 }
-function solved(i){return `${tag('Completed · 0'+(i+1))}<h2>${success[s.l][i]}</h2>${i===2?'<div class="bubble"><b>Jamie</b>'+tr(s.chat.at(-1)[1])+'<br>'+tr(after[s.l])+'</div>'+p(tone):''}${i===3?bubble('You',call[s.l][2][s.reply])+(s.l&&s.reply===1?p("That works, though it hints at some inconvenience. “Not at all” sounds warmer.|To dobra odpowiedź, choć sugeruje pewną niedogodność. „Not at all” brzmi serdeczniej."):''):''}
+function solved(i){return `${tag('Completed · 0'+(i+1))}<h2>${success[s.l][i]}</h2>${i===2?'<div class="bubble"><b>Jamie</b>'+tr(s.chat.at(-1)[1])+'<br>'+tr(after[s.l])+'</div>'+p(tone):''}${i===3?bubble('You',call[s.l][2][s.reply]):''}
  ${i<4?`<div class="reward">${card(i)}<div>${tag(noteTitles[i])}${p(evidence[s.l][i])}${i===0?'<div class="saveAdvice">'+tr('Saved in your notebook for the dining room.|Wskazówka zapisana w notatniku. Przyda się w jadalni.')+'</div>':''}</div></div>`:`<div class="paper">${p(evidence[s.l][i])}</div>`}
- ${reasoning(i)}${talk(i)}${primary(i===4?'room:5':'map',i===4?'Go to the lock':i===0?(pl?'Dalej · Mapa domu':'Continue to the map'):'Back to the map')}
+ ${reasoning(i)}${talk(i)}${chapterButtons(i)}
  ${i<4?`<details><summary>Review this chapter</summary>${[()=>recipe[s.l].map(p).join(''),()=>people.map((a,k)=>p(a+' · '+gifts[giftKey[k]])).join('')+giftClues[s.l].map(p).join(''),historyView,()=>p(tableSummary)+p(s.l?'The damaged chair ended up in the hallway. The plates go on the lower shelf to the left of the fridge.|Uszkodzone krzesło trafiło do przedpokoju. Talerze stoją na dolnej półce po lewej stronie lodówki.':'Chair · Study / Plate · Cupboard next to the fridge')][i]()}</details>`:''}`}
 function kitchen(){
  if(s.cards.length<6)return p('Choose a number in the photo and the matching word below it, or start with a word. Each correct pair gives you a recipe card.|Wybierz numer na zdjęciu i pasującą nazwę pod nim. Możesz też zacząć od słowa. Za każdą poprawną parę dostaniesz kartę przepisu.')+(s.cards.length?'<details><summary>'+tr('View collected cards|Zobacz zebrane karty')+'</summary>'+s.cards.map(k=>p(recipe[s.l][s.order[k]])).join('')+'</details>':'');
- return tag('Six cards found')+p("Drag the cards or use the arrows. The chapter ends as soon as the order is right.|Przeciągaj karty lub użyj strzałek. Gdy kolejność będzie poprawna, gra automatycznie zaliczy etap.")+
+ return tag('Six cards found')+miniWords('recipe')+p("Drag the cards or use the arrows. The chapter ends as soon as the order is right.|Przeciągaj karty lub użyj strzałek. Gdy kolejność będzie poprawna, gra automatycznie zaliczy etap.")+
  s.order.map((v,k)=>'<div class="strip" draggable="true" data-pos="'+k+'"><span class="grip" aria-hidden="true">⠿</span><div>'+tr(recipe[s.l][v])+'</div>'+['up','down'].map((a,j)=>b(a+':'+k,icon(a),'','aria-label="Move step '+(k+1)+' '+a+'" '+(k===j*5?'disabled':''))).join('')+'</div>').join('')+feedback()+b('bake',tr('Check my order|Sprawdź kolejność'),'option checkOrder')
 }
-function presents(){return tag('Gift tags')+p('Choose a name for each gift. Choosing a name again moves its tag.|Przypisz każdemu prezentowi imię. Ponowny wybór imienia przenosi zawieszkę.')+`<div class="pair gifts">${gifts.map((a,k)=>`<label>${img(a)}<b>${tr(['Book|Książka',s.l?'Wireless headphones|Słuchawki bezprzewodowe':'Headphones|Słuchawki','Scarf|Szalik','Mug|Kubek'][k])}</b><select data-gift="${k}"><option value="-1">Choose a name</option>${people.map((v,j)=>`<option value="${j}" ${s.assign[j]===k?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')}</div>`+feedback()+primary('give','Check the presents')}
+function presents(){return tag('Gift tags')+p('Choose a name for each gift. Choosing a name again moves its tag.|Przypisz każdemu prezentowi imię. Ponowny wybór imienia przenosi zawieszkę.')+miniWords('gifts')+`<div class="pair gifts">${gifts.map((a,k)=>`<label>${img(a)}<b>${tr(['Book|Książka',s.l?'Wireless headphones|Słuchawki bezprzewodowe':'Headphones|Słuchawki','Scarf|Szalik','Mug|Kubek'][k])}</b><select data-gift="${k}"><option value="-1">Choose a name</option>${people.map((v,j)=>`<option value="${j}" ${s.assign[j]===k?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')}</div>`+feedback()+primary('give','Check the presents')}
 function chat(){
- if(s.l&&s.fix)return '<div class="messages" tabindex="0">'+historyView()+'</div>'+tag('Make it right')+p(s.turn?"Take responsibility for how your message sounded.|Weź odpowiedzialność za to, jak zabrzmiała Twoja wiadomość.":"Make Jamie feel wanted without putting him under pressure.|Pokaż Jamiemu, że zależy Ci na jego obecności, ale nie wywieraj presji.")+s.challenge.repair[s.turn].map(n=>b('mend:'+n,tr(repairChoices[s.turn][n]),'option')).join('')+feedback();
- return `<div class="messages" tabindex="0">${historyView()}</div>`+tag(s.fix?'Make it right':'Reply to Jamie')+(s.fix?b('repair',tr(fixes[s.turn]),'option'):s.options[s.turn].map(v=>b('say:'+v,tr(chats[s.l][s.turn][1][v]),'option')).join(''))}
+ const m=chats[s.l][s.turn];
+ return '<div class="messages" tabindex="0">'+historyView()+'</div>'+tag('Reply to Jamie · '+(s.turn+1)+' / 3')+'<div class="chatGoal">'+p(m[1])+'</div>'+miniWords('chat'+s.turn)+s.options[s.turn].map(v=>b('say:'+v,tr(m[2][v]),'option'+(s.miss===v?' retryChoice':''))).join('')+feedback()
+}
 const choices=(act,items)=>items.map((a,i)=>b(act+':'+i,tr(a),'option')).join('');
 function seatingPlan(){
  const order=s.l?s.challenge.meal[0]:[0,1,2];
@@ -1162,13 +1510,13 @@ function dining(){
  ()=>p(s.l?"Six people will be sitting down to dinner. Each needs one of every item below. Which three items are you one short of? Count only what’s ready to use right now.|Do kolacji zasiądzie sześć osób. Każda potrzebuje po jednej sztuce każdej z poniższych rzeczy. W których trzech grupach brakuje po jednej sztuce? Policz tylko to, co od razu nadaje się do użycia.":"There are six people. Everyone needs one of each item. Choose the three things you need one more of.|Jest sześć osób. Każda potrzebuje po jednej sztuce każdej rzeczy. Z których trzech grup trzeba dobrać po jednej sztuce?")+roomHelp()+(s.l?s.challenge.meal[1]:six).map(k=>{const a=tableItems[k];return b('dish:'+k,`<b>${s.dishes.includes(k)?'✓ ':''}${tr(a[0])}</b><span>${tr(a[s.l+1])}</span>`,'option dish',`aria-pressed="${s.dishes.includes(k)}"`)}).join(''),
  null,
  ()=>p('Alex left a message. “Look for the plates next to the place where we keep the milk cold.” Where are they?|Alex zostawił wiadomość. „Szukaj talerzy obok miejsca, w którym chłodzimy mleko”. Gdzie są?')+roomHelp()+choices('plate',['The drawer under the sink|Szuflada pod zlewem','The cupboard above the oven|Szafka nad piekarnikiem','The cupboard next to the fridge|Szafka obok lodówki']),
- ()=>bubble('Emma',call[s.l][1])+roomHelp()+choices('reply',s.options[2].map(j=>call[s.l][2][j]))][g]()+feedback()+(g===1?primary('serve','Check the table'):'')
+ ()=>bubble('Emma',call[s.l][1])+p(s.l?'Reassure Emma that Sam has a seat and there’s enough food. Don’t ask either of them to bring anything.|Zapewnij Emmę, że Sam ma gdzie usiąść i że jedzenia wystarczy. Nie proś żadnego z nich o przyniesienie czegokolwiek.':'Tell Emma you have a seat and food for Sam. They don’t need to bring anything.|Powiedz Emmie, że masz dla Sama miejsce i jedzenie. Niczego nie muszą przynosić.')+roomHelp()+choices('reply',s.options[3].map(j=>call[s.l][2][j]))][g]()+feedback()+(g===1?primary('serve','Check the table'):'')
 }
 function study(){
- if(s.l)return bubble('Alex',searchMsg[1])+(hasSlip()?tag('Order form · Saved in your notebook')+p(orderSlip):p("Search all five places to collect the clues. Then select View books.|Przeszukaj wszystkie pięć miejsc, żeby zebrać wskazówki. Następnie wybierz „Zobacz książki”."));
+ if(s.l)return bubble('Alex',searchMsg[1])+miniWords('study')+(hasSlip()?tag('Order form · Saved in your notebook')+p(orderSlip):p("Search all five places to collect the clues. Then select View books.|Przeszukaj wszystkie pięć miejsc, żeby zebrać wskazówki. Następnie wybierz „Zobacz książki”."));
  return bubble('Alex',searchMsg[s.l])+p("Match all five objects in any order. Then select View books and choose the title that fits Alex’s description.|Dopasuj wszystkie pięć nazw w dowolnej kolejności. Następnie wybierz „Zobacz książki” i znajdź tytuł pasujący do opisu Alexa.")
 }
-function lock(){return tag('Enter four digits')+`<div class="number" aria-live="polite">${[0,1,2,3].map(k=>'<span>'+(s.code[k]||'·')+'</span>').join('')}</div><div class="pad">${[1,2,3,4,5,6,7,8,9,'Clear',0,'Backspace'].map(a=>b('num:'+a,a)).join('')}</div>`+feedback()+primary('unlock','Unlock')}
+function lock(){return miniWords('lock')+tag('Enter four digits')+`<div class="number" aria-live="polite">${[0,1,2,3].map(k=>'<span>'+(s.code[k]||'·')+'</span>').join('')}</div><div class="pad">${[1,2,3,4,5,6,7,8,9,'Clear',0,'Backspace'].map(a=>b('num:'+a,a)).join('')}</div>`+feedback()+primary('unlock','Unlock')}
 function leftSide(i){
  if(done(i))return i===4?`<div class="coverbook">${img('winter')}<strong>Winter<br>Stories</strong></div>`:img(i===3?'table':scenes[i]);
  if(i===0&&s.cards.length<6)return hunt();if(i===4)return studySearch();
@@ -1178,10 +1526,10 @@ function leftSide(i){
 function room(i){
  if(i===5&&done(i))return conclusion();
  if(i===4&&!done(4)&&s.shelf&&studyReady())return bookshelf();
- let lead=done(i)||i===4||i===0&&s.cards.length===6||i===3&&s.guest>0?'':p(intro[s.l][i]);
+ let lead=done(i)||i===4||i===2&&s.turn>0||i===0&&s.cards.length===6||i===3&&s.guest>0?'':p(intro[s.l][i]);
  return `<main class="spread room r${i} ${done(i)?'complete':''}"><aside>${leftSide(i)}</aside><article>${tag('Chapter 0'+(i+1)+' &nbsp; / &nbsp; '+names[i])}<h1>${titles[i]}</h1>${lead}${done(i)?solved(i):[kitchen,presents,chat,dining,study,lock][i]()}</article></main>`
 }
-function conclusion(){return `<main class="spread open"><aside>${img('open','Six Christmas crackers in the open chest')}</aside><article>${tag('06 / 06 · The final lock')}<h1>${s.l?'You saved Christmas!':'Christmas is saved!'}</h1>${endings[s.l].map(p).join('')}${talk(5)}${primary('end','Join the guests')}</article></main>`}
+function conclusion(){return `<main class="spread open"><aside>${img('open','Six Christmas crackers in the open chest')}</aside><article>${tag('06 / 06 · The final lock')}<h1>${s.l?'You saved Christmas!':'Christmas is saved!'}</h1>${endings[s.l].map(p).join('')}${talk(5)}${s.original?chapterButtons(5):primary('end','Join the guests')+b('again',pl?'Powtórz etap':'Replay chapter','again')}</article></main>`}
 function speaking(){
  const cards=finalQs[s.l],n=(s.scenario||0)%cards.length,[name,question,twist]=cards[n];
  const phrases=speakingHelp[s.l][n][s.twisted?1:0];
@@ -1200,28 +1548,34 @@ function render(top=false){
  // Also handle a correct recipe restored from an earlier save, before the old Check button was pressed.
  if(!home&&!done(0)&&recipeReady()){s.done.push(0);s.feedback='';top=true}
 
+ if(!home&&s.original&&step()&&s.original.page===s.page&&!s.original.done.includes(s.page)&&partOf(s)===partOf(s.original)&&!done(s.page)){
+  s=s.original;top=true
+ }
+ const oldWords=!top&&app.querySelector('.miniWords[open]');
+ const revealed=oldWords?[...oldWords.querySelectorAll('.glossEntry')].map(e=>e.open):[];
  save();let focus=document.activeElement?.dataset.act,oldY=scrollY;
  app.innerHTML=header()+(home?start():step()?room(s.page):({map:mapView,intro:story,end})[s.page]());
+ const nextWords=app.querySelector('.miniWords');
+ if(oldWords&&nextWords&&oldWords.dataset.words===nextWords.dataset.words){
+  nextWords.open=true;nextWords.querySelectorAll('.glossEntry').forEach((el,k)=>el.open=!!revealed[k])
+ }
  if(top){let h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0)}
  else{if(focus)app.querySelector('[data-act="'+focus+'"]')?.focus({preventScroll:true});scrollTo(0,oldY)}
  let log=app.querySelector('.messages');if(log)log.scrollTop=log.scrollHeight
 }
-function go(page){home=false;s.page=page;s.feedback='';render(true)}
+function go(page){if(step())s.lastRoom=s.page;home=false;s.page=page;s.feedback='';render(true)}
 function win(i){if(!available(i)||done(i))return;s.done.push(i);s.feedback='';render(true)}
 function message(t,good=false){s.feedback=t;s.positive=good;render();app.querySelector('.response')?.scrollIntoView({block:'nearest'})}
 function move(from,to){if(from<0||to<0||from>5||to>5)return;let v=s.order.splice(from,1)[0];s.order.splice(to,0,v);s.feedback='';render()}
 function advance(){s.h[3]=0;s.guest++;s.feedback='';render();app.querySelector('article').scrollIntoView({block:'start'});scrollTo(0,Math.max(0,scrollY+app.querySelector('article').getBoundingClientRect().top-app.querySelector('header').offsetHeight-18))}
 function answer(k){
- let t=s.turn,arr=chats[s.l][t];
- if(k===-1){
- s.chat.push(['You',fixes[t]],['Jamie',t?'Absolutely!|Jasne!':'Oh, good!|To świetnie!']);s.fix=false
- }else{
- s.chat.push(['You',arr[1][k]],['Jamie',arr[2][k]]);
- if(s.l&&k===2){s.fix=true;return render()}
- if(!s.l&&(k===2||!t&&k===1)){s.options[t]=opts();return render()}
- if(s.l&&!t&&k===1)s.chat.push(['Tip',warmer])
- }
- if(!t){s.turn=1;s.chat.push(['Jamie',chats[s.l][1][0]]);render()}else win(2)
+ if(s.page!==2||![0,1,2].includes(k))return;
+ const m=chats[s.l][s.turn];
+ if(k!==0){s.miss=k;return message(m[3][k])}
+ delete s.miss;s.h[2]=0;s.chat=thread(s.l,s.turn+1);
+ if(s.turn===2)return win(2);
+ s.turn++;render();
+ const log=app.querySelector('.messages');log.scrollIntoView({block:'start'});log.focus({preventScroll:true});
 }
 function handle(raw){
  let [a,x]=raw.split(':'),k=+x,L=s.l;
@@ -1230,11 +1584,14 @@ function handle(raw){
  if(a==='start'&&saved||a==='reset')return popup('reset');
  if(a==='new'||a==='start'){modal.close();s=fresh(level,mode);return go('intro')}
  if(['note','help','read'].includes(a))return popup(a);
- if(a==='home'){if(home)return;home=true;level=s.l;mode=s.m;return render(true)}
+ if(a==='home'){if(home)return;if(s.original){s=s.original;save()}home=true;level=s.l;mode=s.m;return render(true)}
  if(a==='resume'&&saved){home=false;return render(true)}
  if(a==='mode')mode=k;if(a==='level')level=k;
  if(home)return render();
- if(a==='map')return go('map');
+ if(a==='back')return goBack();
+ if(a==='again'&&step()&&done(s.page))return replay(s.page,0);
+ if(a==='returnGame')return exitReplay();
+ if(a==='map')return s.original?exitReplay(true):go('map');
  if(a==='end'&&done(5))return go('end');
  if(a==='room'){
  if(!available(k)){blocked=k;return popup('blocked')}
@@ -1246,8 +1603,7 @@ function handle(raw){
  const box=app.querySelector('#speaker');box.innerHTML=speaking();save();box.scrollIntoView({block:'start'});box.querySelector('[data-act="'+a+'"]').focus({preventScroll:true});return
  }
  if(a==='pull'&&done(5)){
- if(!s.jokes.length){s.jokes=opts();if(s.jokes[2]===s.last)s.jokes.reverse()}
- s.last=s.jokes.pop();let opened=[...app.querySelectorAll('details')].map(e=>e.open);render();app.querySelectorAll('details').forEach((e,i)=>e.open=opened[i]);app.querySelector('#joke').scrollIntoView({block:'nearest'});return
+ s.last=s.last<0?Math.floor(Math.random()*jokes.length):(s.last+1)%jokes.length;let opened=[...app.querySelectorAll('details')].map(e=>e.open);render();app.querySelectorAll('details').forEach((e,i)=>e.open=opened[i]);app.querySelector('#joke').scrollIntoView({block:'nearest'});return
  }
  let i=s.page;if(!step()||done(i))return;
  if(a==='hint'||a==='more'){s.h[i]=Number(s.h[i])||0;s.h[i]=a==='more'?Math.min(3,s.h[i]+1):Math.max(1,s.h[i]);save();return popup('hint')}
@@ -1292,24 +1648,20 @@ function handle(raw){
  if(s.assign.some((v,j)=>v!==giftKey[j]))return message("Check all four name tags. Let's try again.|Sprawdź wszystkie cztery zawieszki. Spróbujmy jeszcze raz.")
  return win(1)}
  case 'say':return answer(k)
- case 'mend':
- if(i!==2||!L||!s.fix)return;
- if(k===0)return answer(-1);
- return message(k===2?(s.turn
-  ?"That brushes off Jamie’s concern. Acknowledge how your wording sounded before moving on.|Ta odpowiedź zbywa obawę Jamiego. Zanim zmienisz temat, przyznaj, że twoja wiadomość mogła zabrzmieć niejasno."
-  :"Keeping a seat free is kind, but Jamie still doesn’t know if you want him there. Tell him you’d like to see him.|To miłe, że trzymasz dla Jamiego miejsce, ale on nadal nie wie, czy chcesz, żeby przyszedł. Powiedz wprost, że będzie ci miło go zobaczyć."):repairFeedback[s.turn])
- case 'repair':if(!L)return answer(-1);return
- case 'evidence':return k===2?advance():message(L?dilemma[0].why[k]:k===0?'Who wants to sit in the middle?|Kto chce siedzieć w środku?':'Check who wants to sit by the window.|Sprawdź, kto chce siedzieć przy oknie.')
+case 'evidence':return k===2?advance():message(L?dilemma[0].why[k]:k===0?'Who wants to sit in the middle?|Kto chce siedzieć w środku?':'Check who wants to sit by the window.|Sprawdź, kto chce siedzieć przy oknie.')
  case 'dish':s.dishes=s.dishes.includes(k)?s.dishes.filter(v=>v!==k):[...s.dishes,k];break
  case 'serve':{
  let has=v=>s.dishes.includes(v);
  if(has(3))return message(L?"Just one placemat is stained. How many of the seven are still clean?|Tylko jedna podkładka jest poplamiona. Ile z siedmiu jest nadal czystych?":"Count the clean placemats again.|Policz jeszcze raz czyste podkładki.")
  if(has(0))return message(L?"Remember to count the spare knife on the tray.|Pamiętaj o zapasowym nożu na tacy.":"There’s already a knife for everyone.|Noży wystarczy dla wszystkich.")
  if(has(2))return message(L?"A pair means two. Add those to the four on the tray.|Para to dwie sztuki. Dodaj je do czterech szklanek na tacy.":"Count the glasses in both places.|Policz szklanki w obu miejscach.")
- return s.dishes.length===3?advance():message("Which three items do you still need to set six places? Count the items that are ready to use.|Których trzech rzeczy brakuje, żeby przygotować sześć pełnych nakryć? Policz rzeczy gotowe do użycia.")}
+ return s.dishes.length===3?advance():message("Choose three things that are missing from the last place setting.|Wybierz trzy rzeczy, których brakuje przy ostatnim nakryciu.")}
  case 'chair':if(L)return k===1?advance():message(dilemma[2].why[k]);return k===1?advance():message(k===2?'Plenty of biscuits. No spare chair.|Mnóstwo ciastek. Ani jednego wolnego krzesła.':L?"That chair has seen better days. Unless you want Sam to spend Christmas on the floor, try another one.|To krzesło ma najlepsze lata za sobą. Jeśli Sam nie ma spędzić świąt na podłodze, poszukaj innego.":"This chair is broken. Try another one.|To krzesło jest zepsute. Poszukaj innego.")
  case 'plate':return k===2?advance():message(L?dilemma[3].why[k]:'Look next to the fridge.|Poszukaj obok lodówki.')
- case 'reply':s.reply=s.options[2][k];return s.reply===2?message(L?"Emma · Are you sure? We really don't want to be a nuisance.|Emma · Na pewno? Nie chcemy sprawiać kłopotu.":"Emma · Oh. Can Sam come?|Emma · Och. Czy Sam może przyjść?"):win(3)
+ case 'reply':{
+ const id=s.options[3][k];if(id===0){s.reply=0;return win(3)}
+ return message(id===1?'Sam has a seat, but you’re asking for food. There’s already enough for six.|Sam ma miejsce, ale prosisz o jedzenie. Wystarczy go dla całej szóstki.':'You’ve covered the food, but you’re asking Emma to bring a chair. You’ve already found one.|Jedzenia wystarczy, ale prosisz Emmę o przyniesienie krzesła. Masz już jedno dla Sama.')
+ }
  case 'search':case 'place':{
  if(i!==4||s.shelf||s.seen.includes(k)||!spots[1][k])return;
  s.studyText=!!app.querySelector('.studyhunt .textmode[open]');
@@ -1340,7 +1692,7 @@ function handle(raw){
  if(!available(5)||i!==5)return;
  if(s.code.length<4)return message('Enter all four digits.|Wpisz cztery cyfry.')
  if(s.code===[2,0,1,3].map(n=>digits[n]).join(''))return win(5);
- s.code='';return message(["Not quite. Check the order of the symbols.|Sprawdź kolejność symboli.","The chest is proving almost as stubborn as Alex.|Skrzynia jest prawie tak uparta jak Alex.",(L?b1b2StuckHints.lock[0]:"Try placing the first and last symbols before working out the middle two.|Zacznij od pierwszego i ostatniego symbolu, potem ustal dwa środkowe.")][Math.min(s.tries++,2)])
+ s.code='';return message(["Not quite. Check the order of the symbols.|Sprawdź kolejność symboli.","The chest is proving almost as stubborn as Alex.|Skrzynia jest prawie tak uparta jak Alex.","Try placing the first and last symbols before working out the middle two.|Zacznij od pierwszego i ostatniego symbolu, potem ustal dwa środkowe."][Math.min(s.tries++,2)])
  }
  render()
 }
@@ -1362,11 +1714,10 @@ document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.clas
 render();
 
 
-
-
-
 </script>
 </body>
 </html>
+
+
 
 
